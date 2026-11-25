@@ -1,0 +1,83 @@
+# Kampüs Pazarı
+
+İSTÜN öğrencilerinin kullanmadığı eşyaları birbirine satabildiği, **ödemesiz ve kargosuz** bir kampüs pazarı.
+Platform yalnızca alıcıyla satıcıyı buluşturur: teklif kabul edilince alıcı, satıcının müsait olduğu bir saati
+ve kampüs içindeki güvenli bir buluşma noktasını seçer; alışveriş yüz yüze tamamlanır.
+
+> SWE401 Yazılım Kalite Standartları · Grup 5 · Phase 3 demosu
+> Canlı demo: https://sqsgroup5.pages.dev
+
+## Ekip
+
+| Üye | Rol | Use case'ler |
+| --- | --- | --- |
+| Hamza | Project Lead / Scrum Master | UC4 Teklif, UC5 Satıldı + puan |
+| Efe | Backend Lead · güvenlik | UC1 Kayıt/giriş, UC6 Raporlama |
+| Bera | Frontend & UX Lead | UC2 İlan, UC3 Arama/filtre |
+| Hüseyin | QA Lead | UC7 Moderasyon, UC8 Favoriler |
+
+## Nasıl çalıştırılır
+
+Gereksinim: Node.js 20 veya üstü. Ek paket kurulumu gerekmez.
+
+```bash
+npm run dev        # http://localhost:5173
+```
+
+Demo hesapları (şifre `demo1234`), giriş ekranında tek tıkla da açılır:
+
+| Hesap | Rol |
+| --- | --- |
+| ayse.yilmaz@istun.edu.tr | Alıcı (kabul edilmiş bir teklifi var, buluşma planlayabilir) |
+| deniz.aydin@istun.edu.tr | Satıcı (bekleyen bir teklifi var) |
+| moderator@istun.edu.tr | Moderatör (kuyrukta açık bir rapor var) |
+
+**Kroki düzenleyici (yalnızca yerelde):** `npm run dev` açıkken http://localhost:5173/#/kroki adresinde
+binaları, pinleri ve girişi sürükleyip **Kaydet**'e basınca `public/src/data/campus-map.js` güncellenir.
+Kaydetme uç noktası yalnızca `127.0.0.1` üzerinde ve aynı yerel kökenden gelen isteklere açıktır.
+
+Veriler tarayıcının `localStorage`'ında tutulur. Sayfanın altındaki **Demo verilerini sıfırla** bağlantısı başlangıç durumuna döndürür.
+
+## Nasıl test edilir
+
+```bash
+npm test               # birim testleri (node:test, bağımlılıksız)
+npm run test:coverage  # satır/dal kapsamı raporu
+```
+
+Testler `tests/` altında ve iş kurallarını (domain katmanı) doğrular: e-posta alanı ve kilitleme (UC1), ilan doğrulama ve
+yetki (UC2), Türkçe karakterden bağımsız arama ve fiyat aralığı (UC3), teklif durum makinesi ve 48 saat kuralı (UC4),
+buluşma slotları ve çakışma, puanlama (UC5), rapor limitleri (UC6), moderasyon (UC7), favori ve fiyat düşüşü (UC8),
+ayrıca HTML escape (XSS) davranışı. Her pull request'te GitHub Actions testleri otomatik çalıştırır.
+
+## Yayınlama
+
+`main` dalına gelen her değişiklik Cloudflare Pages tarafından otomatik olarak yayınlanır.
+Derleme adımı yoktur; yayınlanan klasör `public/`. Güvenlik başlıkları `public/_headers` dosyasındadır.
+
+## Klasör yapısı
+
+```
+public/
+  index.html
+  _headers               Cloudflare Pages güvenlik başlıkları (CSP vb.)
+  assets/                stil, görseller
+  src/
+    domain/              saf iş kuralları (test edilen katman)
+    core/                router, depolama (repository), güvenli HTML şablonu, demo verisi
+    services.js          domain + depolama; arayüzün tek giriş noktası
+    views/               sayfalar ve ortak bileşenler
+    main.js              rotalar, yetki kontrolü, çizim döngüsü
+tests/                   birim testleri
+scripts/dev-server.mjs   bağımlılıksız yerel sunucu
+docs/                    mimari kararlar ve AI kullanım kaydı
+```
+
+## Görsel ve veri kaynakları
+
+* **Kampüs krokisi:** Temsili; yerleşimi ekip tarif etti ve kroki düzenleyicisinde ayarlandı.
+  İlk taslakta bina konumları için [OpenStreetMap](https://www.openstreetmap.org/copyright) referans alındı.
+* **Ürün fotoğrafları** (`public/assets/img/*.webp`): OpenAI GPT ile üretildi (bkz. AI kullanım kaydı).
+
+Mimari kararlar ve Phase 3 notları: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
+AI kullanım kaydı (DIR): [docs/AI-KULLANIMI.md](docs/AI-KULLANIMI.md)
