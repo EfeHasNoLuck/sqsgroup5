@@ -498,6 +498,20 @@ button { cursor: pointer; }
   .option-cards { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr; }
   .card-box { padding: 4px 18px; }
+  /* "Nasıl çalışır": telefonda tek kart içinde kompakt liste */
+  #nasil-calisir.section { padding-block: 48px; }
+  #nasil-calisir .section__head { margin-bottom: 24px; }
+  .tiles { gap: 0; background: #fff; border-radius: var(--radius-lg); overflow: hidden; }
+  .tile {
+    display: grid; grid-template-columns: 44px 1fr; grid-template-areas: "icon title" "icon text";
+    column-gap: 14px; row-gap: 2px; align-items: start; padding: 16px 18px; border-radius: 0;
+  }
+  .tile + .tile { border-top: 1px solid var(--line-soft); }
+  .tile__icon { grid-area: icon; width: 44px; height: 44px; border-radius: 12px; margin: 0; }
+  .tile__icon svg { width: 22px; height: 22px; }
+  .tile__num { display: none; }
+  .tile .title-md { grid-area: title; font-size: 17px; margin: 0; }
+  .tile p { grid-area: text; font-size: 14px; line-height: 1.4; }
 }
 @media (max-width: 520px) {
   .grid, .grid--4 { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
