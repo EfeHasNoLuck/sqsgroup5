@@ -447,6 +447,7 @@ export function report(target, reason, note) {
 }
 
 export function decideReport(reportId, decision) {
+  if (store.isServer()) return store.remote(api.call('moderation', 'decide', { reportId, decision }));
   const me = currentUser();
   const target = S().reports.find((r) => r.id === reportId);
   if (!target) return fail('Rapor bulunamadı.');
@@ -487,6 +488,7 @@ export function decideReport(reportId, decision) {
 export function toggleFavorite(listingId) {
   const me = currentUser();
   if (!me) return fail('Favorilere eklemek için giriş yap.');
+  if (store.isServer()) return store.remote(api.call('favorites', isFavorite(listingId, me.id) ? 'remove' : 'add', { listingId }));
   if (isFavorite(listingId, me.id)) {
     store.update((s) => { s.favorites = removeFavorite(s.favorites, me.id, listingId); });
     return ok({ favorite: false });
@@ -504,6 +506,7 @@ export function toggleFavorite(listingId) {
 export function markNotificationsRead() {
   const me = currentUser();
   if (!me || !unreadCount(me.id)) return;
+  if (store.isServer()) return store.remote(api.call('notifications', 'read'));
   store.update((s) => s.notifications.forEach((n) => { if (n.userId === me.id) n.read = true; }));
 }
 

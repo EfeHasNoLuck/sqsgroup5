@@ -81,7 +81,7 @@ document.addEventListener('click', async (e) => {
   const fav = e.target.closest('[data-fav]');
   if (fav) {
     e.preventDefault();
-    const result = svc.toggleFavorite(fav.dataset.fav);
+    const result = await svc.toggleFavorite(fav.dataset.fav);
     if (!result.ok && !svc.currentUser()) return navigate(`/giris?next=/ilan/${fav.dataset.fav}`);
     showResult(result, result.favorite ? 'Favorilere eklendi.' : 'Favorilerden çıkarıldı.');
     return;
