@@ -3,6 +3,7 @@
 // { ok: false, error } döndürür; hata yönetimi her yerde aynıdır.
 
 import * as store from './core/store.js';
+import * as api from './core/api.js';
 import { LIMITS } from './domain/config.js';
 import {
   normalizeEmail, validateRegistration, createVerificationCode, checkVerificationCode,
@@ -206,14 +207,16 @@ export async function login(email, password) {
   return ok({ user });
 }
 
-export function demoLogin(userId) {
+export async function demoLogin(userId) {
+  if (store.isServer()) return store.remote(api.call('auth', 'demo-login', { userId }));
   const user = getUser(userId);
   if (!user || user.status !== 'active') return fail('Demo hesabı kullanılamıyor.');
   store.update((s) => { s.session.userId = userId; });
   return ok({ user });
 }
 
-export function logout() {
+export async function logout() {
+  if (store.isServer()) return store.remote(api.call('auth', 'logout'));
   store.update((s) => { s.session.userId = null; });
   return ok();
 }
@@ -292,6 +295,7 @@ function closeOpenOffers(s, listingId, reason, exceptOfferId = null) {
 /* ---------- UC4: teklifler ---------- */
 
 export function sweepExpiredOffers() {
+  if (store.isServer()) return; // sunucu modunda süre dolumu sunucuda (UC4)
   const t = now();
   const expiring = S().offers.filter((o) => isOpen(o) && t >= o.expiresAt);
   if (!expiring.length) return;
@@ -503,4 +507,8 @@ export function markNotificationsRead() {
   store.update((s) => s.notifications.forEach((n) => { if (n.userId === me.id) n.read = true; }));
 }
 
-export const resetDemo = () => store.resetState();
+export function resetDemo() {
+  if (store.isServer()) return fail('Sunucu modunda demo verileri buradan sıfırlanamaz (npm run db:seed).');
+  store.resetState();
+  return ok();
+}

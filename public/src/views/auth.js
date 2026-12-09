@@ -102,8 +102,8 @@ export function authView({ query, user }) {
       };
 
       root.querySelectorAll('[data-mode]').forEach((a) => a.addEventListener('click', () => { ui = {}; }));
-      root.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => {
-        const result = svc.demoLogin(b.dataset.demo);
+      root.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', async () => {
+        const result = await svc.demoLogin(b.dataset.demo);
         if (result.ok) done(result.user);
       }));
 

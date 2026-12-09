@@ -1,0 +1,11 @@
+# Cloudflare Pages + D1 yapılandırması (Pages projesi: sqsgroup5).
+# Bu dosya Pages yayınında da kullanılır: çıktı klasörü public/, derleme yok.
+name = "sqsgroup5"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sqsgroup5-db"
+database_id = "35efd783-b7df-402c-8a26-969c77eeaaf8"
+migrations_dir = "migrations"
