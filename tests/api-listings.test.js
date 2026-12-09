@@ -93,6 +93,37 @@ test('UC2 update: başkasının ilanında 403, fiyat düşünce favori bildirimi
   assert.ok(notes[0].text.includes('düştü'));
 });
 
+test('UC2 update: yeni fotoğraf yüklenirse görsel değişir, geçersiz fotoğraf 400 döner', async () => {
+  const env = createEnv();
+  const u4Cookie = await loginAs(env, 'u4');
+
+  const withPhoto = await callApi(postListings, env, {
+    action: 'update',
+    id: 'l3',
+    title: 'Steteskop',
+    description: 'Çift başlıklı, klinik stajda bir dönem kullanıldı. Kulaklıkları yeni.',
+    category: 'saglik',
+    condition: 'iyi',
+    price: 1200,
+    photo: { type: 'image/png', size: 256, dataUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==' },
+  }, { cookie: u4Cookie });
+  assert.equal(withPhoto.status, 200);
+  assert.deepEqual(withPhoto.body.listing.images, ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==']);
+
+  const badPhoto = await callApi(postListings, env, {
+    action: 'update',
+    id: 'l3',
+    title: 'Steteskop',
+    description: 'Çift başlıklı, klinik stajda bir dönem kullanıldı. Kulaklıkları yeni.',
+    category: 'saglik',
+    condition: 'iyi',
+    price: 1200,
+    photo: { type: 'image/png', size: 256, dataUrl: 'javascript:alert(1)' },
+  }, { cookie: u4Cookie });
+  assert.equal(badPhoto.status, 400);
+  assert.ok(badPhoto.body.errors.photo);
+});
+
 test('UC2 remove: başkasında 403, silince açık teklifler kapanır ve favoriler temizlenir', async () => {
   const env = createEnv();
 

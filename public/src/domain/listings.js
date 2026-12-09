@@ -22,34 +22,43 @@ export function parsePrice(value) {
   return Number.isFinite(n) ? n : NaN;
 }
 
-// requirePhoto: yeni ilanda zorunlu, düzenlemede mevcut fotoğraf korunabilir.
-export function validateListing(input, { requirePhoto = true } = {}) {
-  const errors = {};
-  const title = String(input.title ?? '').trim();
-  const description = String(input.description ?? '').trim();
-  const price = parsePrice(input.price);
+const outOfRange = (text, min, max) => text.length < min || text.length > max;
 
-  if (title.length < LIMITS.titleMin || title.length > LIMITS.titleMax) {
+function priceError(price) {
+  if (Number.isInteger(price) && price >= LIMITS.priceMin && price <= LIMITS.priceMax) return null;
+  return `Fiyat ${LIMITS.priceMin}–${LIMITS.priceMax.toLocaleString('tr-TR')} ₺ arasında tam sayı olmalı.`;
+}
+
+function collectListingErrors({ title, description, price, category, condition }) {
+  const errors = {};
+  if (outOfRange(title, LIMITS.titleMin, LIMITS.titleMax)) {
     errors.title = `Başlık ${LIMITS.titleMin}–${LIMITS.titleMax} karakter olmalı.`;
   }
-  if (description.length < LIMITS.descriptionMin || description.length > LIMITS.descriptionMax) {
+  if (outOfRange(description, LIMITS.descriptionMin, LIMITS.descriptionMax)) {
     errors.description = `Açıklama ${LIMITS.descriptionMin}–${LIMITS.descriptionMax} karakter olmalı.`;
   }
-  if (!CATEGORIES.some((c) => c.id === input.category)) errors.category = 'Bir kategori seç.';
-  if (!CONDITIONS.some((c) => c.id === input.condition)) errors.condition = 'Ürünün durumunu seç.';
-  if (!Number.isInteger(price) || price < LIMITS.priceMin || price > LIMITS.priceMax) {
-    errors.price = `Fiyat ${LIMITS.priceMin}–${LIMITS.priceMax.toLocaleString('tr-TR')} ₺ arasında tam sayı olmalı.`;
-  }
+  if (!CATEGORIES.some((c) => c.id === category)) errors.category = 'Bir kategori seç.';
+  if (!CONDITIONS.some((c) => c.id === condition)) errors.condition = 'Ürünün durumunu seç.';
+  const pErr = priceError(price);
+  if (pErr) errors.price = pErr;
+  return errors;
+}
+
+// requirePhoto: yeni ilanda zorunlu, düzenlemede mevcut fotoğraf korunabilir.
+export function validateListing(input, { requirePhoto = true } = {}) {
+  const value = {
+    title: String(input.title ?? '').trim(),
+    description: String(input.description ?? '').trim(),
+    price: parsePrice(input.price),
+    category: input.category,
+    condition: input.condition,
+  };
+  const errors = collectListingErrors(value);
   if (requirePhoto || input.photo) {
     const photoError = validatePhoto(input.photo);
     if (photoError) errors.photo = photoError;
   }
-
-  return {
-    valid: Object.keys(errors).length === 0,
-    errors,
-    value: { title, description, price, category: input.category, condition: input.condition },
-  };
+  return { valid: Object.keys(errors).length === 0, errors, value };
 }
 
 // Yetkilendirme kuralı: ilanı yalnızca sahibi düzenler/siler.
@@ -66,36 +75,44 @@ export function fold(text) {
     .replace(/ı/g, 'i');
 }
 
-export function filterListings(listings, filters = {}) {
-  const min = filters.min === undefined || filters.min === '' ? null : parsePrice(filters.min);
-  const max = filters.max === undefined || filters.max === '' ? null : parsePrice(filters.max);
+const optionalPrice = (value) => (value === undefined || value === '' ? null : parsePrice(value));
+const isInvalidBound = (n) => n !== null && (Number.isNaN(n) || n < 0);
 
-  if ((min !== null && (Number.isNaN(min) || min < 0)) || (max !== null && (Number.isNaN(max) || max < 0))) {
-    return { results: [], error: 'Fiyat aralığı geçerli bir sayı olmalı.' };
-  }
-  if (min !== null && max !== null && min > max) {
-    return { results: [], error: 'Minimum fiyat, maksimum fiyattan büyük olamaz.' };
-  }
+function priceRangeError(min, max) {
+  if (isInvalidBound(min) || isInvalidBound(max)) return 'Fiyat aralığı geçerli bir sayı olmalı.';
+  if (min !== null && max !== null && min > max) return 'Minimum fiyat, maksimum fiyattan büyük olamaz.';
+  return null;
+}
+
+function matchesTerms(listing, terms) {
+  if (!terms.length) return true;
+  const haystack = fold(`${listing.title} ${listing.description}`);
+  return terms.every((t) => haystack.includes(t));
+}
+
+function matchesFilters(listing, filters, min, max, terms) {
+  if (listing.status !== LISTING_STATUS.ACTIVE) return false;
+  if (filters.category && listing.category !== filters.category) return false;
+  if (filters.condition && listing.condition !== filters.condition) return false;
+  if (min !== null && listing.price < min) return false;
+  if (max !== null && listing.price > max) return false;
+  return matchesTerms(listing, terms);
+}
+
+const SORTERS = {
+  'fiyat-artan': (a, b) => a.price - b.price,
+  'fiyat-azalan': (a, b) => b.price - a.price,
+  yeni: (a, b) => b.createdAt - a.createdAt,
+};
+
+export function filterListings(listings, filters = {}) {
+  const min = optionalPrice(filters.min);
+  const max = optionalPrice(filters.max);
+  const error = priceRangeError(min, max);
+  if (error) return { results: [], error };
 
   const terms = fold(filters.q).split(/\s+/).filter(Boolean);
-  let results = listings.filter((l) => {
-    if (l.status !== LISTING_STATUS.ACTIVE) return false;
-    if (filters.category && l.category !== filters.category) return false;
-    if (filters.condition && l.condition !== filters.condition) return false;
-    if (min !== null && l.price < min) return false;
-    if (max !== null && l.price > max) return false;
-    if (terms.length) {
-      const haystack = fold(`${l.title} ${l.description}`);
-      return terms.every((t) => haystack.includes(t));
-    }
-    return true;
-  });
-
-  const sorters = {
-    'fiyat-artan': (a, b) => a.price - b.price,
-    'fiyat-azalan': (a, b) => b.price - a.price,
-    yeni: (a, b) => b.createdAt - a.createdAt,
-  };
-  results = [...results].sort(sorters[filters.sort] ?? sorters.yeni);
+  const sorter = SORTERS[filters.sort] ?? SORTERS.yeni;
+  const results = listings.filter((l) => matchesFilters(l, filters, min, max, terms)).sort(sorter);
   return { results, error: null };
 }
