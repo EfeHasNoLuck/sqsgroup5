@@ -23,7 +23,6 @@ Ekip üyeleri kendi kullanımlarını bu tabloya ekler.
 | 2026-12-10 | Google Antigravity (Gemini) | #10 DIR beyanı ve kişisel rapor bölümü: görev bazlı D/I/R tablosu ve ~1 sayfalık kişisel katkı özeti | `docs/dir/hamza.md`, `docs/rapor/hamza.md` | Metrikler, PR/issue numaraları ve kullanıcı testi notu Hamza tarafından kontrol edilip onaylandı. |
 | 2026-12-09 | Claude (Claude Code, Sonnet) | #19 canlı deploy hazırlığı: README'de D1 yükleme adımları ve canlı duman testi kontrol listesi | `README.md`, `docs/test/deploy.md` | Komutlar Efe'nin `docs/SUNUCU.md` notundan alındı ve `package.json` ile karşılaştırıldı; senaryolar henüz koşulmadı (uzak D1 yüklenince koşulacak), listede 'Koşulmadı' yazılı. |
 | 2026-12-09 | Claude (Claude Code, Opus) | #5 Efe'nin DIR beyanı ve rapor bölümü taslağı | `docs/dir/efe.md`, `docs/rapor/efe.md` | Taslak PR'lar, test belgesi ve bu tablodan derlendi; Efe okuyup onayladı. Bera'nın incelemesindeki düzeltmeler (kapsam ifadesi, kip, araç/model, test sayısı) işlendi. |
-| 2026-12-10 | agy CLI: Gemini 4 Neon, Carbon, Hydrogen | UC7/UC8 için AI persona UX simülasyonu (kullanıcı testi yerine, etiketli) | `docs/test/ux-simulasyon.md`, `docs/test/ux-simulasyon-ham.md` | Ekran metinleri canlı siteden insan isteğiyle kaydedildi; her bulgu kod ve canlı ölçümle doğrulandı, yanlış çıkanlar elendi (belgede tablo). Simülasyon gerçek kullanıcı testi olarak sunulmadı. |
 
 DIR formunda "D" (Design), "I" (Implementation) ve "R" (Review) aşamaları için örnek:
 
