@@ -102,15 +102,17 @@ document.addEventListener('click', async (e) => {
   } else if (links && !e.target.closest('#nav-links')) links.classList.remove('is-open');
 
   if (e.target.closest('[data-logout]')) {
-    svc.logout();
-    showResult({ ok: true }, 'Çıkış yaptın.');
+    showResult(await svc.logout(), 'Çıkış yaptın.');
     navigate('/');
   }
   if (e.target.closest('[data-reset]')) {
     const yes = await confirmDialog({ title: 'Demo verilerini sıfırla', text: 'Bu tarayıcıdaki tüm ilanlar, teklifler ve hesaplar başlangıç durumuna döner.', confirmLabel: 'Sıfırla', danger: true });
-    if (yes) { svc.resetDemo(); navigate('/'); showResult({ ok: true }, 'Demo verileri sıfırlandı.'); }
+    if (yes) { const result = svc.resetDemo(); if (result.ok) navigate('/'); showResult(result, 'Demo verileri sıfırlandı.'); }
   }
 });
+
+// Sunucu (/api/state) varsa veriler oradan gelir; yoksa localStorage demosu.
+await store.init();
 
 // Yanıtsız teklifleri 48 saat sonra düşür (açılışta ve dakikada bir).
 svc.sweepExpiredOffers();

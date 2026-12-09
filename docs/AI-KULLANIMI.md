@@ -8,6 +8,7 @@ Ekip üyeleri kendi kullanımlarını bu tabloya ekler.
 | 2026-11-25 | Claude (Claude Code) | Phase 3 demosunun mimarisi, kodu, birim testleri ve dokümantasyonu | `public/`, `tests/`, `docs/ARCHITECTURE.md`, README | Kapsam, use case'ler ve kurallar Phase 1–2 dokümanımızdan alındı. Akışlar tarayıcıda elle denendi, testler çalıştırıldı. Code review ile iyileştirmeler yapıldı. |
 | 2026-11-25 | Claude (Claude Code) | Kampüs krokisi (ilk taslakta OpenStreetMap referansı) ve sürükle-bırak kroki düzenleyicisi | `data/campus-map.js`, `views/campus-map.js`, `views/map-editor.js` | Son yerleşimi ekip üyesi tarif etti; ince ayar düzenleyicide ekip tarafından yapılıyor. |
 | 2026-11-25 | OpenAI GPT (Codex CLI, görsel üretimi) | Demo ilanları için ürün fotoğrafları ve ana sayfa görseli | `public/assets/img/*.webp` | Stil ve içerik tarifi ekip tarafından verildi. Görseller kontrol edildi ve web için küçültüldü. |
+| 2026-12-09 | Claude (Claude Code, Opus) | #1 sunucu altyapısı: D1 şeması, `_lib/db.js`, `_lib/auth.js`, `/api/state`, demo girişi, istemci bağlantısı, test yardımcısı, CI | `migrations/`, `functions/`, `core/api.js`, `core/store.js`, `scripts/seed-*.js`, `tests/api-infra.test.js`, `docs/SUNUCU.md` | Bağlantı yolu (açılışta durumu çek, yazınca yenile; sunucu yoksa yerel demo) ekip içinde seçildi. Testler çalıştırıldı; `wrangler pages dev` ile tarayıcıda giriş/yenileme/çıkış ve sunucusuz mod elle denendi. |
 
 DIR formunda "D" (Design), "I" (Implementation) ve "R" (Review) aşamaları için örnek:
 
