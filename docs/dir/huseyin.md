@@ -27,3 +27,9 @@
 - **R (Review):** Uzak D1 yüklemesini Cloudflare hesabının sahibi Efe yaptı; 10 Ara 2026'da `scripts/smoke-live.mjs` ile canlı duman testi koşuldu: 20/20 kontrol geçti (arayüz D9 ve buluşma/puan akışı elle/ayrıca koşulmadı). Hamza merge etti.
 
 > Taslak agy (Gemini 4 Neon) ile yazıldı; bütün sayılar `docs/test/huseyin.md`, `docs/test/OLCUM.md` ve PR #27–#29, #31'den doğrulandı. Kullanıcı testi ve canlı duman testi sonuçları alınınca bu belge güncellenecek.
+
+## G5: UX simülasyonu (kullanıcı testi yerine)
+
+- **D (Design):** Gerçek kullanıcı testi yapılamadığı için, üç persona ve üç farklı model (agy: Gemini 4 Neon, Carbon, Hydrogen) ile canlı ekranlarda UC7/UC8 bilişsel yürüme yapılması kararlaştırıldı; belgenin her yerinde "gerçek kullanıcı testi değildir" diye etiketlenmesi şart koşuldu.
+- **I (Implementation):** Ekran metinleri insan isteğiyle canlı siteden kaydedildi; modeller persona bulgularını üretti. Çıktıyı kod ve canlı ölçümle karşılaştırmak ve elemek insan/Claude tarafından yapıldı.
+- **R (Review):** Her iddia kaynak dosya:satır ile doğrulandı; yanlış çıkanlar `docs/test/ux-simulasyon.md` içinde "reddedildi" tablosunda gösterildi; doğrulananlar U1–U5. Canlı ölçüm ayrıca gerçek bir hata buldu (issue #42, düzeltildi).
