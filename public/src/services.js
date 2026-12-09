@@ -437,6 +437,7 @@ export function rate(offerId, score) {
 export function report(target, reason, note) {
   const me = currentUser();
   if (!me) return fail('Raporlamak için giriş yap.');
+  if (store.isServer()) return store.remote(api.call('reports', 'create', { target: { type: target.type, id: target.id }, reason, note }));
   const error = validateReport({ reporterId: me.id, target, reason, note, existingReports: S().reports, now: now() });
   if (error) return fail(error);
   store.update((s) => {

@@ -213,8 +213,8 @@ export function openReportModal(target, label) {
         reason = b.dataset.reason;
         box.innerHTML = String(reasons());
       });
-      modal.querySelector('[data-submit]').addEventListener('click', () => {
-        const result = svc.report(target, reason, modal.querySelector('#report-note').value);
+      modal.querySelector('[data-submit]').addEventListener('click', async () => {
+        const result = await svc.report(target, reason, modal.querySelector('#report-note').value);
         if (result.ok) { close(); showResult(result, 'Raporun moderatörlere iletildi.'); }
         else modal.querySelector('[data-error]').textContent = result.error;
       });
