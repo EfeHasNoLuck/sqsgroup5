@@ -58,10 +58,32 @@ yetki (UC2), Türkçe karakterden bağımsız arama ve fiyat aralığı (UC3), t
 buluşma slotları ve çakışma, puanlama (UC5), rapor limitleri (UC6), moderasyon (UC7), favori ve fiyat düşüşü (UC8),
 ayrıca HTML escape (XSS) davranışı. Her pull request'te GitHub Actions testleri otomatik çalıştırır.
 
+## Kalite ölçümü
+
+```bash
+pip install lizard   # bir kez; Python gerekir
+npm run quality      # testler + kapsam + McCabe -> docs/test/OLCUM.md
+```
+
+Modül başına satır/dal kapsamı (>= %90) ve fonksiyon başına McCabe CCN (<= 10) ölçülür; eşik aşılırsa komut sıfırdan farklı kodla çıkar.
+
 ## Yayınlama
 
 `main` dalına gelen her değişiklik Cloudflare Pages tarafından otomatik olarak yayınlanır.
 Derleme adımı yoktur; yayınlanan klasör `public/`. Güvenlik başlıkları `public/_headers` dosyasındadır.
+
+### Canlıda ortak veritabanını açma (D1)
+
+Canlı sitede `/api/state` uzak D1'den okunamazsa site yerel (localStorage) demo modunda kalır; bu bilinçli bir geri dönüştür. Uzak D1'e şema ve demo verisi yüklenince site sunucu moduna geçer. Hesabın sahibi (Cloudflare'de `sqsgroup5-db` veritabanını açan kişi) şunları çalıştırır:
+
+```bash
+npx wrangler login                              # ilk sefer, tarayıcıda Cloudflare girişi
+npx wrangler d1 migrations apply DB --remote    # şema (migrations/)
+npm run db:seed -- --remote                     # demo hesapları ve ilanlar (DİKKAT: canlı veriyi siler)
+```
+
+Sıfırlamak için `db:seed -- --remote` yeniden çalıştırılır (tüm canlı veriyi başa döndürür); "Demo verilerini sıfırla" bağlantısı sunucu modunda kapalıdır.
+**Önkoşul:** UC1–UC8 sunucu uçları `main`'de olmadan bu adımı yapma. Eksik uç varsa o işlemler sunucu modunda kalıcı olmaz. Sonrasında [docs/test/deploy.md](docs/test/deploy.md) duman testini koş.
 
 ## Klasör yapısı
 

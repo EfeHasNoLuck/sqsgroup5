@@ -68,7 +68,7 @@ export function moderationView() {
         if (!b) return;
         const decision = labelOf(MOD_DECISIONS, b.dataset.decision);
         const yes = await confirmDialog({ title: decision, text: 'Karar kaydedilecek, ilgili kişilere bildirim gidecek. Kapatılan rapor tekrar işlenemez.', confirmLabel: decision, danger: b.dataset.decision !== 'dismiss' });
-        if (yes) showResult(svc.decideReport(b.dataset.report, b.dataset.decision), 'Karar uygulandı.');
+        if (yes) showResult(await svc.decideReport(b.dataset.report, b.dataset.decision), 'Karar uygulandı.');
       });
     },
   };
