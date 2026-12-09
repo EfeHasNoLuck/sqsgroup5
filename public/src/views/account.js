@@ -256,7 +256,7 @@ export function accountView({ query, user }) {
         <div class="section--tight"></div>
       </div>`,
     mount(root) {
-      root.addEventListener('click', (e) => {
+      root.addEventListener('click', async (e) => {
         const t = e.target.closest('button');
         if (!t) return;
         if (t.dataset.offer) offerAction(svc.getOffer(t.dataset.offer), t.dataset.action);
@@ -273,7 +273,7 @@ export function accountView({ query, user }) {
             const [day, hour] = c.dataset.cell.split('-').map(Number);
             return { day, start: pad(hour), end: pad(hour + 1) };
           });
-          showResult(svc.setAvailability(availability), 'Müsaitliğin kaydedildi.');
+          showResult(await svc.setAvailability(availability), 'Müsaitliğin kaydedildi.');
         }
       });
     },

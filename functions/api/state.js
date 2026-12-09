@@ -4,13 +4,14 @@
 
 import { ok, all, fromRow, publicUser, handler } from '../_lib/db.js';
 import { currentUser } from '../_lib/auth.js';
+import { sweepExpiredOffers } from './offers.js';
 
 export async function buildState(db, me) {
   const id = me?.id ?? '';
   const isMod = me?.role === 'moderator';
   const rows = (table, list) => list.map((r) => fromRow(table, r));
 
-  const [users, listings, offers, meetups, ratings, reports, favorites, notifications] = await Promise.all([
+  const [users, listingsRaw, offersRaw, meetups, ratings, reports, favorites, notificationsRaw] = await Promise.all([
     all(db, 'SELECT * FROM users'),
     all(db, 'SELECT * FROM listings'),
     all(db, 'SELECT * FROM offers WHERE buyerId = ? OR sellerId = ?', id, id),
@@ -21,14 +22,20 @@ export async function buildState(db, me) {
     all(db, 'SELECT * FROM notifications WHERE userId = ? ORDER BY at DESC', id),
   ]);
 
+  const listings = rows('listings', listingsRaw);
+  const swept = await sweepExpiredOffers(db, rows('offers', offersRaw), listings);
+  const notifications = swept.expired
+    ? await all(db, 'SELECT * FROM notifications WHERE userId = ? ORDER BY at DESC', id)
+    : notificationsRaw;
+
   return {
     version: 1,
     seq: 0,
     session: { userId: me?.id ?? null },
     users: rows('users', users).map(publicUser),
     pending: {},
-    listings: rows('listings', listings),
-    offers: rows('offers', offers),
+    listings,
+    offers: swept.offers,
     meetups: rows('meetups', meetups),
     ratings,
     reports: rows('reports', reports),
