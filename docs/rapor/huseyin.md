@@ -19,9 +19,10 @@ Kalite ölçüm aracı (`npm run quality`) için **kapsam >= %90** ve **CCN <= 1
 Süreç içinde karşılaşılan diğer sorunlar ise şunlardır:
 - **K7-08 senaryosu** şifreli giriş özelliği o aşamada `main` dalında bulunmadığı için koşulamadı.
 - Üst üste açılan PR'ların merge edilmesi sonrasında `docs/AI-KULLANIMI.md` dosyasında çakışma oluştu ve bu çakışma elle çözüldü.
-- **Henüz tamamlanmamış doğrulamalar:** Takım dışı biriyle yapılması planlanan **kullanıcı testinin sonucu henüz alınmamıştır**. Canlı duman testi 10 Aralık 2026'da koşuldu (`scripts/smoke-live.mjs`, 20/20 kontrol geçti); arayüz (375 px) ve buluşma/puan adımları canlıda ayrıca koşulmadı.
+- **UC7/UC8 için gerçek kullanıcı testi yapılmadı.** Takım dışı katılımcı zamanında ayarlanamadı; yerine, açıkça etiketlenmiş bir **AI persona simülasyonu** yapıldı (`docs/test/ux-simulasyon.md`: üç persona, üç Gemini 4 modeli). Simülasyonun öne sürdüğü bulguların önemli bir kısmı kod karşısında yanlış çıktı ve elendi; doğrulanan 5 UX bulgusu (U1–U5) açık bırakıldı. Simülasyon gerçek kullanıcı testinin yerini tutmaz, yalnızca hipotez üretir.
+- **Canlı duman testi** 10 Aralık 2026'da koşuldu (`scripts/smoke-live.mjs`, 20/20 kontrol geçti). Simülasyondan bağımsız canlı 375 px ölçümü gerçek bir hata buldu (ilan detayı yatay taşıyor, issue #42); Bera düzeltti ve issue kapandı. Canlıda buluşma/puan adımları ve 5 hatalı deneme kilidi ayrıca koşulmadı (birim testlerde kanıtlı).
 
 ## Öğrenilenler
 Bu süreçte iş kurallarını tek bir domain modülünden (`domain/trust.js`) paylaşmanın hem tutarlılığı hem de test edilebilirliği koruduğunu, yetkilendirme kontrollerinin ise yalnızca istemcide değil sunucu katmanında (403 doğrulamasıyla) zorunlu tutulmasının kritik olduğunu gördüm. Kalite ölçüm aracının mevcut eşik aşımlarını kırmızı olarak raporlaması, metrikleri süslemek yerine gerçek teknik borcu görünür kılmanın değerini gösterdi. Ayrıca paralel PR akışında ortak belgelerde (`docs/AI-KULLANIMI.md`) merge çakışmalarının kaçınılmaz olduğunu ve yapay zeka destekli üretimde bile kapsam, mimari kurallar ve çapraz inceleme sorumluluğunun insanda kalması gerektiğini deneyimledim.
 
-> Taslak agy (Gemini 4 Neon) ile yazıldı; bütün sayılar `docs/test/huseyin.md`, `docs/test/OLCUM.md` ve PR #27–#29, #31'den doğrulandı. Kullanıcı testi ve canlı duman testi sonuçları alınınca bu belge güncellenecek.
+> Taslak agy (Gemini 4 Neon) ile yazıldı; bütün sayılar `docs/test/huseyin.md`, `docs/test/OLCUM.md` ve PR #27–#29, #31'den doğrulandı. Duman testi sonucu ve AI persona simülasyonu işlendi (10 Aralık 2026 son durum).
