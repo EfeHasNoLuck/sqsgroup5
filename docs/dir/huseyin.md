@@ -9,7 +9,7 @@
 ## G1: UC7/UC8 Sunucu (Issue 17, PR 28)
 - **D (Design):** Efe'nin altyapı kalıbının (`docs/SUNUCU.md`) izlenmesi, iş kurallarının kopyalanmadan `domain/trust.js`'ten import edilmesi ve moderatör rolünün sunucu tarafında zorunlu tutulması kararlaştırıldı.
 - **I (Implementation):** AI, `functions/api/moderation.js`, `favorites.js`, `notifications.js` uç noktalarını ve 10 sunucu testini üretti. İnsan tarafında kapsam, iş kuralları ve PR akışı belirlendi.
-- **R (Review):** `npm test` 89/89 geçti; yeni sunucu dosyalarının dal kapsamı %100 ölçüldü. Yerel D1 üzerinde moderatör olmayan hesapla karar isteği 403 döndü. CI yeşil sonuçlandı; Hamza inceledi ve merge etti.
+- **R (Review):** `npm test` 89/89 geçti (PR #28 sırasında; 10 Ara itibarıyla `main`'de 94/94); yeni sunucu dosyalarının dal kapsamı %100 ölçüldü. Yerel D1 üzerinde moderatör olmayan hesapla karar isteği 403 döndü. CI yeşil sonuçlandı; Hamza inceledi ve merge etti.
 
 ## G2: UC7/UC8 Test Raporu (Issue 18, PR 29)
 - **D (Design):** UC7 ve UC8 için kara kutu test senaryoları (375 px görünüm dahil), kapsam ölçümü ve `lizard` ile McCabe karmaşıklık analizinin `docs/test/huseyin.md` altında toplanması planlandı. AI'dan istenen ayrıntılı istem içeriği: bilgi yok.
@@ -24,6 +24,6 @@
 ## G4: Deploy Hazırlığı (Issue 19, PR 31)
 - **D (Design):** Canlı D1 yükleme adımlarının `README`'de belgelenmesi ve canlı ortam için duman testi listesinin `docs/test/deploy.md` dosyasında hazırlanması planlandı.
 - **I (Implementation):** `README` canlı D1 yükleme adımları ve `docs/test/deploy.md` duman testi listesi oluşturuldu. AI ve insan katkısının ayrıntılı dağılımı: bilgi yok; kapsam ve PR akışı tarafımdan yönetildi.
-- **R (Review):** Duman testi senaryoları henüz koşulmadı; uzak D1 yüklemesi Cloudflare hesabının sahibi olan Efe tarafından yapılacak. Hamza merge etti.
+- **R (Review):** Uzak D1 yüklemesini Cloudflare hesabının sahibi Efe yaptı; 10 Ara 2026'da `scripts/smoke-live.mjs` ile canlı duman testi koşuldu: 20/20 kontrol geçti (arayüz D9 ve buluşma/puan akışı elle/ayrıca koşulmadı). Hamza merge etti.
 
 > Taslak agy (Gemini 4 Neon) ile yazıldı; bütün sayılar `docs/test/huseyin.md`, `docs/test/OLCUM.md` ve PR #27–#29, #31'den doğrulandı. Kullanıcı testi ve canlı duman testi sonuçları alınınca bu belge güncellenecek.
