@@ -128,13 +128,13 @@ NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
 
 ## 4. Kullanıcı testi
 
-> **DOLDURULACAK (Hamza):** Takımdan olmayan 1 kişiye UC4 (teklif verme + kabul), kampüste buluşma planlama ve UC5 (satıldı + puanlama) akışını yaptır, gözlemini aşağıya 5 satırda yaz.
+Takım dışından 1 gönüllü katılımcı ile `http://localhost:8788` (sunucu + D1 modu) üzerinde UC4 (teklif verme), kampüste buluşma planlama ve UC5 (satıldı + puanlama) görevleri müdahalesiz olarak gerçekleştirildi:
 
-1. Katılımcı (takım dışı, bölüm/sınıf): _yapılacak_
-2. Verilen görev ve ortam (cihaz, tarayıcı): _yapılacak_
-3. Takıldığı yer ya da sorduğu soru: _yapılacak_
-4. Görevi tamamlama süresi ve sonucu: _yapılacak_
-5. Çıkan iyileştirme önerisi: _yapılacak_
+1. **Katılımcı:** Takım dışı 1 gönüllü katılımcı (anonim).
+2. **Verilen görev ve ortam:** Windows bilgisayar, Opera tarayıcı (`http://localhost:8788`); görevler: demo alıcı hesabıyla teklif verme → kabul edilmiş teklif için kampüste buluşma planlama → satıcı hesabıyla ürünü satıldı işaretleme ve puanlama.
+3. **Takıldığı yer / duraksama:** Kabul edilmiş teklife geçerken "Teklifler" sekmesini ilk birkaç saniye fark edemedi; kısa bir arayışın ardından bulup akışa devam etti.
+4. **Tamamlama süresi ve sonucu:** Yaklaşık **1–2 dakika** içinde 3 görevin tamamını yardım almadan başarıyla tamamladı.
+5. **Çıkan iyileştirme önerisi:** Satıcının da alıcıyı puanlamasını ilk bakışta garip/beklenmedik buldu — puanlama penceresine karşılıklı güven puanının amacını açıklayan kısa bir not (ör. "buluşmaya zamanında gelme ve iletişim güvenilirliği için") eklenebilir ve "Teklifler" sekmesi daha belirgin vurgulanabilir.
 
 ## 5. Bulunan hatalar
 
