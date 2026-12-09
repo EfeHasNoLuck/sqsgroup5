@@ -183,10 +183,10 @@ export function listingView({ params, user }) {
     mount(root) {
       const offer = user ? svc.latestOfferFor(listing.id, user.id) : null;
 
-      root.querySelector('[data-offer-form]')?.addEventListener('submit', (e) => {
+      root.querySelector('[data-offer-form]')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const amount = Number(e.currentTarget.amount.value);
-        const result = svc.makeOffer(listing.id, amount);
+        const result = await svc.makeOffer(listing.id, amount);
         if (!result.ok) root.querySelector('[data-error]').textContent = result.error;
         else showResult(result, 'Teklifin satıcıya iletildi.');
       });
