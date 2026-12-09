@@ -157,18 +157,24 @@ export function sellView({ params, user }) {
         }
       });
 
-      formEl.addEventListener('submit', (e) => {
+      formEl.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const values = readValues();
-        const input = { ...values, photo };
-        const result = editing ? svc.updateListing(editing.id, input) : svc.createListing(input);
-        if (result.ok) {
-          showResult(result, editing ? 'İlan güncellendi.' : 'İlanın yayında!');
-          location.hash = `#/ilan/${editing ? editing.id : result.listing.id}`;
-        } else if (result.errors) {
-          fields.innerHTML = String(form(editing ?? {}, result.errors, values));
-          fields.querySelector('.has-error input, .has-error select, .has-error textarea')?.focus();
-        } else showResult(result);
+        const submitBtn = formEl.querySelector('[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const values = readValues();
+          const input = { ...values, photo };
+          const result = editing ? await svc.updateListing(editing.id, input) : await svc.createListing(input);
+          if (result.ok) {
+            showResult(result, editing ? 'İlan güncellendi.' : 'İlanın yayında!');
+            location.hash = `#/ilan/${editing ? editing.id : result.listing.id}`;
+          } else if (result.errors) {
+            fields.innerHTML = String(form(editing ?? {}, result.errors, values));
+            fields.querySelector('.has-error input, .has-error select, .has-error textarea')?.focus();
+          } else showResult(result);
+        } finally {
+          if (submitBtn?.isConnected) submitBtn.disabled = false;
+        }
       });
     },
   };
