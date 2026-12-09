@@ -61,7 +61,7 @@ Yeni testlerin kapattığı dallar:
 
 ## 3. McCabe çevrimsel karmaşıklık (lizard)
 
-Komut: `pip install lizard` sonra `lizard public/src/domain/auth.js public/src/domain/trust.js` (lizard 1.26.1).
+Komut: `pip install lizard` sonra `lizard public/src/domain/auth.js public/src/domain/trust.js` (lizard 1.26.1). Aşağıdaki çıktı 2026-12-09 ölçümüdür (PR #22); sonraki değişiklik bölüm sonunda.
 
 ```
 ================================================
@@ -128,6 +128,8 @@ Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc 
 | `validateRating` | `trust.js:18-28` | 11 | UC5 | Puanın tam sayı ve 1–5 arası olması, teklifin kabul edilmiş ve ilanın satılmış olması, puanlayanın alıcı ya da satıcı olması ve aynı alışverişin daha önce puanlanmamış olması kontrol ediliyor. Her `||`/`&&` ve `?.` lizard'da bir karar noktası sayıldığı için CCN 11 çıkıyor. Ama fonksiyon iç içe dallanma içermeyen, tek düzeyli bir "erken dön" zinciri; her satır bir iş kuralına karşılık geliyor ve okunması kolay. Koşulları yardımcı fonksiyonlara bölmek karmaşıklığı azaltmaz, yalnızca başka yere taşır. Sınır (10) yalnızca 1 aşıldığı ve fonksiyon UC5'e (başka ekip üyesinin alanına) ait olduğu için **değiştirilmedi**. Dalları `tests/trust.test.js` içinde tam kapsanıyor. |
 
 UC1 ve UC6 fonksiyonlarının hepsi 10'un altında: en karmaşıkları `validateReport` (CCN 9) ve `checkVerificationCode` (CCN 7). İkisi de aynı "erken dön" kalıbında, sadeleştirme gerekmedi.
+
+**Güncelleme (2026-12-10):** `validateRating`, Hamza'nın PR #39'unda (#7) sadeleştirildi: puan aralığı ve "tamamlanmış alışveriş" koşulları `isValidScore` ve `isCompletedSale` yardımcılarına taşındı, davranış ve mesajlar aynı kaldı. Yeni ölçüm (aynı komut, lizard 1.26.1): `validateRating` **CCN 7**, `isValidScore` 3, `isCompletedSale` 2. Böylece iki modülde **CCN > 10 olan fonksiyon kalmadı**; tablodaki satır yalnızca ilk ölçümün kaydı olarak duruyor.
 
 ## 4. Kullanıcı testi
 

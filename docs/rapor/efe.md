@@ -17,9 +17,9 @@
 | Dal kapsamı `domain/auth.js` | %83,33 → **%100** |
 | Dal kapsamı `domain/trust.js` | %96,97 → **%100** |
 | Sunucu testleri | Altyapı 10, UC1 7, UC6 6; her uç noktada yetki ihlali + geçersiz girdi + normal akış |
-| Tüm testler (`npm test`, main) | 10 Aralık 2026 itibarıyla 94/94 geçti, CI her PR'da yeşil |
+| Tüm testler (`npm test`, main) | 10 Aralık 2026 itibarıyla 97/97 geçti, CI her PR'da yeşil |
 
-**McCabe (lizard):** UC1 ve UC6 fonksiyonlarının hepsi CCN ≤ 10; en karmaşıkları `validateReport` (9) ve `checkVerificationCode` (7). İkisi de iç içe dallanması olmayan "erken dön" zinciri; her koşul bir iş kuralına karşılık geldiği için sadeleştirmek karmaşıklığı yalnızca başka yere taşırdı. Ölçtüğüm iki modülde (`domain/auth.js`, `domain/trust.js`) sınırı aşan tek fonksiyon UC5'teki `validateRating` (11), aynı gerekçeyle değiştirilmedi. Proje genelindeki diğer aşımlar (ör. `validateListing`, `filterListings`, `transitionOffer`) Hüseyin'in ölçüm bölümünde (`docs/test/OLCUM.md`) ele alınıyor.
+**McCabe (lizard):** UC1 ve UC6 fonksiyonlarının hepsi CCN ≤ 10; en karmaşıkları `validateReport` (9) ve `checkVerificationCode` (7). İkisi de iç içe dallanması olmayan "erken dön" zinciri; her koşul bir iş kuralına karşılık geldiği için sadeleştirmek karmaşıklığı yalnızca başka yere taşırdı. Ölçtüğüm iki modülde (`domain/auth.js`, `domain/trust.js`) ilk ölçümde sınırı aşan tek fonksiyon UC5'teki `validateRating` (11) idi; Hamza onu PR #39'da koşulları iki yardımcıya taşıyarak sadeleştirdi ve CCN 7'ye indi, böylece iki modülde aşım kalmadı. Proje genelindeki diğer aşımlar (ör. `validateListing`, `filterListings`, `transitionOffer`) Hüseyin'in ölçüm bölümünde (`docs/test/OLCUM.md`) ele alınıyor.
 
 ## Karşılaşılan kalite sorunları
 
