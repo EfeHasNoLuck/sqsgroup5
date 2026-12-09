@@ -8,6 +8,7 @@ Ekip üyeleri kendi kullanımlarını bu tabloya ekler.
 | 2026-11-25 | Claude (Claude Code) | Phase 3 demosunun mimarisi, kodu, birim testleri ve dokümantasyonu | `public/`, `tests/`, `docs/ARCHITECTURE.md`, README | Kapsam, use case'ler ve kurallar Phase 1–2 dokümanımızdan alındı. Akışlar tarayıcıda elle denendi, testler çalıştırıldı. Code review ile iyileştirmeler yapıldı. |
 | 2026-11-25 | Claude (Claude Code) | Kampüs krokisi (ilk taslakta OpenStreetMap referansı) ve sürükle-bırak kroki düzenleyicisi | `data/campus-map.js`, `views/campus-map.js`, `views/map-editor.js` | Son yerleşimi ekip üyesi tarif etti; ince ayar düzenleyicide ekip tarafından yapılıyor. |
 | 2026-11-25 | OpenAI GPT (Codex CLI, görsel üretimi) | Demo ilanları için ürün fotoğrafları ve ana sayfa görseli | `public/assets/img/*.webp` | Stil ve içerik tarifi ekip tarafından verildi. Görseller kontrol edildi ve web için küçültüldü. |
+| 2026-12-09 | Claude (Claude Code) | Kalite ölçüm aracı (kapsam + McCabe raporu) ve en karmaşık fonksiyonların yorumu | `scripts/quality.mjs`, `docs/test/OLCUM.md`, README bölümü | Eşikler ve kapsam issue #20'den alındı. Komut elle koşuldu, çıktı ve yorum Hüseyin tarafından kontrol edilecek. |
 
 DIR formunda "D" (Design), "I" (Implementation) ve "R" (Review) aşamaları için örnek:
 

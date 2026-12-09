@@ -50,6 +50,15 @@ yetki (UC2), Türkçe karakterden bağımsız arama ve fiyat aralığı (UC3), t
 buluşma slotları ve çakışma, puanlama (UC5), rapor limitleri (UC6), moderasyon (UC7), favori ve fiyat düşüşü (UC8),
 ayrıca HTML escape (XSS) davranışı. Her pull request'te GitHub Actions testleri otomatik çalıştırır.
 
+## Kalite ölçümü
+
+```bash
+pip install lizard   # bir kez; Python gerekir
+npm run quality      # testler + kapsam + McCabe -> docs/test/OLCUM.md
+```
+
+Modül başına satır/dal kapsamı (>= %90) ve fonksiyon başına McCabe CCN (<= 10) ölçülür; eşik aşılırsa komut sıfırdan farklı kodla çıkar.
+
 ## Yayınlama
 
 `main` dalına gelen her değişiklik Cloudflare Pages tarafından otomatik olarak yayınlanır.
