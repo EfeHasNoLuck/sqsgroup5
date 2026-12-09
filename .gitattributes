@@ -2,3 +2,5 @@
 *.webp binary
 *.png binary
 *.jpg binary
+# Ortak tabloya yanlışlıkla satır eklenirse yerel `git merge` iki tarafı da tutsun (GitHub web arayüzü bunu yok sayar; asıl çözüm docs/ai-kullanimi/).
+docs/AI-KULLANIMI.md merge=union
