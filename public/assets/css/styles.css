@@ -195,7 +195,7 @@ button { cursor: pointer; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .tile { background: #fff; border-radius: var(--radius-lg); padding: 40px 34px; display: flex; flex-direction: column; gap: 10px; min-height: 270px; }
 .section--alt .tile { background: #fff; }
-.tile__num { font-size: 15px; font-weight: 600; color: var(--muted-2); }
+.tile__num { font-size: 15px; font-weight: 600; color: var(--muted); }
 .tile__icon { width: 52px; height: 52px; border-radius: 16px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; margin-bottom: 14px; }
 .tile p { margin: 0; color: var(--muted); }
 
@@ -259,7 +259,7 @@ button { cursor: pointer; }
   padding: 0 16px; height: 52px; border: 1px solid transparent; transition: border-color .2s, background .2s;
 }
 .searchbar:focus-within { background: #fff; border-color: var(--line); }
-.searchbar input { flex: 1; border: 0; background: transparent; outline: none; font-size: 17px; height: 100%; min-width: 0; }
+.searchbar input { flex: 1; border: 0; background: transparent; font-size: 17px; height: 100%; min-width: 0; }
 .searchbar .icon { color: var(--muted); }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
@@ -351,7 +351,7 @@ button { cursor: pointer; }
 .facts dd { margin: 0; font-size: 15px; font-weight: 500; }
 .panel { background: var(--bg-alt); border-radius: var(--radius); padding: 22px; }
 .panel--white { background: #fff; border: 1px solid var(--line-soft); }
-.seller { display: flex; gap: 14px; align-items: center; }
+.seller { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .seller__name { font-weight: 600; }
 .stars { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); }
 .stars .icon { color: #f5a623; }
@@ -474,7 +474,10 @@ button { cursor: pointer; }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .section { padding-block: 72px; }
 }
-@media (max-width: 760px) {
+/* Üst menü: 768 px (tablet) gibi 860'tan dar genişliklerde metin bağlantıları +
+   "İlan ver" düğmesi sığmayabiliyor (moderatör için ekstra "Moderasyon" bağlantısıyla
+   768 px'te taşma oluyordu); diğer tablet kırılma noktalarıyla (860) aynı eşiğe çekildi. */
+@media (max-width: 860px) {
   .nav-links {
     display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0;
     background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(20px); padding: 8px 22px 18px; font-size: 17px;
@@ -485,6 +488,8 @@ button { cursor: pointer; }
   .menu-toggle { display: inline-grid; }
   .nav-sell { display: none; }
   .globalnav__inner { gap: 12px; }
+}
+@media (max-width: 760px) {
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .span-2 { grid-column: auto; }
   .form-card { padding: 24px 20px; }
