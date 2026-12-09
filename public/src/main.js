@@ -36,7 +36,6 @@ if (['localhost', '127.0.0.1'].includes(location.hostname)) {
 const nav = document.querySelector('[data-nav]');
 const app = document.querySelector('[data-app]');
 const footer = document.querySelector('[data-footer]');
-footer.innerHTML = String(renderFooter());
 
 let lastPath = null;
 
@@ -113,6 +112,7 @@ document.addEventListener('click', async (e) => {
 
 // Sunucu (/api/state) varsa veriler oradan gelir; yoksa localStorage demosu.
 await store.init();
+footer.innerHTML = String(renderFooter(store.isServer()));
 
 // Yanıtsız teklifleri 48 saat sonra düşür (açılışta ve dakikada bir).
 svc.sweepExpiredOffers();

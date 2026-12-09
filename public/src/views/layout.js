@@ -55,13 +55,16 @@ export function renderNav(user, path) {
     </div>`;
 }
 
-export function renderFooter() {
+export function renderFooter(isServer = false) {
+  const storageNote = isServer
+    ? 'Veriler ortak sunucu veritabanında (D1) saklanır ve kullanıcılar arasında paylaşılır.'
+    : 'Veriler yalnızca bu tarayıcıda saklanır.';
   return html`
     <div class="container container--wide">
       <div class="footer__top">
         Kampüs Pazarı, İSTÜN öğrencilerinin kullanmadığı eşyaları birbirine satabilmesi için tasarlandı.
         Platformda ödeme ve kargo yoktur: alıcı ve satıcı, satıcının müsait olduğu saatte kampüs içindeki güvenli bir noktada buluşur ve alışverişi yüz yüze tamamlar.
-        <br>Bu sürüm bir demodur. Veriler yalnızca bu tarayıcıda saklanır. Demo hesaplarının şifresi: demo1234.
+        <br>Bu sürüm bir demodur. ${storageNote} Demo hesaplarının şifresi: demo1234.
       </div>
       <div class="footer__bottom">
         <span>Yazılım Kalite Standartları · Grup 5 · 2026</span>
