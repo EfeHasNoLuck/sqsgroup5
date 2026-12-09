@@ -1,7 +1,7 @@
 # AI kullanım kaydı (DIR beyanı için)
 
 Ders kuralı gereği her AI kullanımı tarih, araç, amaç ve çıktı ile kaydedilir. DIR formundaki beyanlar bu kayıttan yazılır.
-Ekip üyeleri kendi kullanımlarını bu tabloya ekler.
+Ekip üyeleri **yeni** kullanımlarını bu tabloya değil, kendi dosyalarına ekler: [docs/ai-kullanimi/](ai-kullanimi/README.md) (çakışmayı önlemek için). Bu tablo 10 Aralık 2026'ya kadar olan kayıtları içerir.
 
 | Tarih | Araç | Amaç | Çıktı | İnsan katkısı ve kontrol |
 | --- | --- | --- | --- | --- |

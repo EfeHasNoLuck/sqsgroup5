@@ -5,3 +5,5 @@ coverage/
 Thumbs.db
 *.log
 .env
+# Claude Code çalışma ağaçları ve yerel ayarları
+.claude/
