@@ -1,9 +1,11 @@
 # DIR beyanı: Efe
 
 Bu projede kullandığım AI araçları ve her görevdeki rolleri. Kayıtların özeti `docs/AI-KULLANIMI.md` tablosunda.
-Araç: Claude Code (Anthropic), model Claude Opus. Her görev ayrı bir Claude Code oturumunda yürütüldü; PR'lar ekipteki inceleme halkasına göre Bera tarafından incelendi ve merge edildi.
+Araç ve model her görevin altında yazılı. 2026-12-09 görevlerinde Claude Code (Anthropic) ile Claude Opus kullanıldı ve her görev ayrı bir Claude Code oturumunda yürütüldü; 2026-11-25 görevlerinde model kaydı tutulmadı. PR'lar ekipteki inceleme halkasına göre Bera tarafından incelendi ve merge edildi.
 
 ## 1. Phase 3 demosu ve kampüs krokisi (2026-11-25)
+
+Araç: Claude Code (model kaydı yok); demo görselleri için OpenAI Codex CLI.
 
 * **Design:** Phase 1–2 dokümanındaki use case'leri (UC1–UC8) ve kuralları verdim. Katmanlı yapıyı (`domain/` saf kurallar, `services.js`, `views/`) ve teklif durum makinesini AI önerdi. Demonun Django yerine statik vanilla JS olması kararı ekipte verildi ve `docs/ARCHITECTURE.md`'ye yazıldı.
 * **Implementation:** Kodun, birim testlerinin ve dokümantasyonun ilk hali AI tarafından yazıldı. Kroki yerleşimini ben tarif ettim, ince ayarı düzenleyicide ekip yaptı. Demo görselleri OpenAI Codex CLI ile üretildi.
@@ -36,4 +38,4 @@ Araç: Claude Code (Anthropic), model Claude Opus. Her görev ayrı bir Claude C
 ## 6. #5 Bu beyan ve rapor bölümü (2026-12-09)
 
 * **Design / Implementation:** Taslak, PR'lar, test belgesi ve AI kayıt tablosundan AI tarafından derlendi.
-* **Review:** Metni okuyup kendi gözlemlerime göre düzelttim.
+* **Review:** Metni okudum ve onayladım. Bera'nın PR incelemesinde bulduğu tutarsızlıklar (McCabe ifadesinin kapsamı, bu bölümdeki kip, araç/model başlığı, güncel olmayan test sayısı) düzeltildi.

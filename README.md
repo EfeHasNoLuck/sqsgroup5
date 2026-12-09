@@ -72,6 +72,19 @@ Modül başına satır/dal kapsamı (>= %90) ve fonksiyon başına McCabe CCN (<
 `main` dalına gelen her değişiklik Cloudflare Pages tarafından otomatik olarak yayınlanır.
 Derleme adımı yoktur; yayınlanan klasör `public/`. Güvenlik başlıkları `public/_headers` dosyasındadır.
 
+### Canlıda ortak veritabanını açma (D1)
+
+Canlı sitede `/api/state` uzak D1'den okunamazsa site yerel (localStorage) demo modunda kalır; bu bilinçli bir geri dönüştür. Uzak D1'e şema ve demo verisi yüklenince site sunucu moduna geçer. Hesabın sahibi (Cloudflare'de `sqsgroup5-db` veritabanını açan kişi) şunları çalıştırır:
+
+```bash
+npx wrangler login                              # ilk sefer, tarayıcıda Cloudflare girişi
+npx wrangler d1 migrations apply DB --remote    # şema (migrations/)
+npm run db:seed -- --remote                     # demo hesapları ve ilanlar (DİKKAT: canlı veriyi siler)
+```
+
+Sıfırlamak için `db:seed -- --remote` yeniden çalıştırılır (tüm canlı veriyi başa döndürür); "Demo verilerini sıfırla" bağlantısı sunucu modunda kapalıdır.
+**Önkoşul:** UC1–UC8 sunucu uçları `main`'de olmadan bu adımı yapma. Eksik uç varsa o işlemler sunucu modunda kalıcı olmaz. Sonrasında [docs/test/deploy.md](docs/test/deploy.md) duman testini koş.
+
 ## Klasör yapısı
 
 ```
