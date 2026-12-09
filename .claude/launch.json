@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev-api",
+      "runtimeExecutable": "/private/tmp/claude-501/-Users-beracevik-Desktop-GithubProjects-sqsgroup5/794efcfd-f003-4b7d-a615-e98455e4afdd/scratchpad/dev-api.sh",
+      "runtimeArgs": [],
+      "port": 8788
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev-server.mjs"],
+      "port": 5173
+    }
+  ]
+}
