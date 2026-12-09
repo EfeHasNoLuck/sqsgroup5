@@ -229,11 +229,12 @@ const getListingIn = (s, id) => s.listings.find((l) => l.id === id);
 
 /* ---------- UC2: ilan ---------- */
 
-export function createListing(input) {
+export async function createListing(input) {
   const me = currentUser();
   if (!me) return fail('İlan vermek için giriş yap.');
   const check = validateListing(input, { requirePhoto: true });
   if (!check.valid) return { ok: false, errors: check.errors };
+  if (store.isServer()) return store.remote(api.call('listings', 'create', input));
   const listing = {
     id: store.nextId('l'), sellerId: me.id, ...check.value, images: [input.photo.dataUrl],
     status: LISTING_STATUS.ACTIVE, createdAt: now(), updatedAt: now(),
@@ -246,12 +247,13 @@ export function createListing(input) {
   return ok({ listing });
 }
 
-export function updateListing(id, input) {
+export async function updateListing(id, input) {
   const me = currentUser();
   const listing = getListing(id);
   if (!canModifyListing(listing, me)) return fail('Bu ilanı düzenleme yetkin yok.');
   const check = validateListing(input, { requirePhoto: false });
   if (!check.valid) return { ok: false, errors: check.errors };
+  if (store.isServer()) return store.remote(api.call('listings', 'update', { id, ...input }));
   const oldPrice = listing.price;
   store.update((s) => {
     const l = getListingIn(s, id);
@@ -264,10 +266,11 @@ export function updateListing(id, input) {
   return ok();
 }
 
-export function deleteListing(id) {
+export async function deleteListing(id) {
   const me = currentUser();
   const listing = getListing(id);
   if (!canModifyListing(listing, me)) return fail('Bu ilanı silme yetkin yok.');
+  if (store.isServer()) return store.remote(api.call('listings', 'remove', { id }));
   store.update((s) => {
     getListingIn(s, id).status = LISTING_STATUS.DELETED;
     closeOpenOffers(s, id, 'İlan satıcı tarafından kaldırıldı');
