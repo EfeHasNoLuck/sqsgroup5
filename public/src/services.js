@@ -217,7 +217,8 @@ export async function logout() {
   return ok();
 }
 
-export function setAvailability(availability) {
+export async function setAvailability(availability) {
+  if (store.isServer()) return store.remote(api.call('meetups', 'availability', { availability }));
   const me = currentUser();
   if (!me) return fail('Önce giriş yap.');
   store.update((s) => { getUserIn(s, me.id).availability = availability; });
@@ -310,7 +311,8 @@ export function sweepExpiredOffers() {
   });
 }
 
-export function makeOffer(listingId, amount) {
+export async function makeOffer(listingId, amount) {
+  if (store.isServer()) return store.remote(api.call('offers', 'create', { listingId, amount }));
   const me = currentUser();
   if (!me) return fail('Teklif vermek için giriş yap.');
   const listing = getListing(listingId);
@@ -331,7 +333,8 @@ const ACTION_TEXT = {
   withdraw: (who, l) => `${who}, "${l.title}" için teklifini geri çekti.`,
 };
 
-export function respondToOffer(offerId, action, amount) {
+export async function respondToOffer(offerId, action, amount) {
+  if (store.isServer()) return store.remote(api.call('offers', action, { offerId, amount }));
   const me = currentUser();
   if (!me) return fail('Önce giriş yap.');
   const offer = getOffer(offerId);
@@ -363,7 +366,8 @@ export function slotsForOffer(offerId) {
   return generateSlots(seller.availability, now()).filter((slot) => !busy.some((m) => overlaps(m, slot)));
 }
 
-export function scheduleMeetup(offerId, pointId, slotStart) {
+export async function scheduleMeetup(offerId, pointId, slotStart) {
+  if (store.isServer()) return store.remote(api.call('meetups', 'schedule', { offerId, pointId, slotStart }));
   const me = currentUser();
   const offer = getOffer(offerId);
   if (!me || !offer || (me.id !== offer.buyerId && me.id !== offer.sellerId)) return fail('Bu buluşmayı planlama yetkin yok.');
@@ -381,7 +385,8 @@ export function scheduleMeetup(offerId, pointId, slotStart) {
   return ok({ meetup });
 }
 
-export function cancelMeetup(meetupId) {
+export async function cancelMeetup(meetupId) {
+  if (store.isServer()) return store.remote(api.call('meetups', 'cancel', { meetupId }));
   const me = currentUser();
   const meetup = S().meetups.find((m) => m.id === meetupId);
   if (!meetup || !canCancelMeetup(meetup, me?.id)) return fail('Bu buluşmayı iptal edemezsin.');
@@ -397,7 +402,8 @@ export function cancelMeetup(meetupId) {
 
 /* ---------- UC5: satıldı + puan ---------- */
 
-export function markSold(listingId) {
+export async function markSold(listingId) {
+  if (store.isServer()) return store.remote(api.call('ratings', 'mark-sold', { listingId }));
   const me = currentUser();
   const listing = getListing(listingId);
   const error = canMarkSold(listing, S().offers, me?.id);
@@ -417,7 +423,8 @@ export function markSold(listingId) {
   return ok({ offer: accepted });
 }
 
-export function rate(offerId, score) {
+export async function rate(offerId, score) {
+  if (store.isServer()) return store.remote(api.call('ratings', 'rate', { offerId, score }));
   const me = currentUser();
   const offer = getOffer(offerId);
   const listing = offer ? getListing(offer.listingId) : null;

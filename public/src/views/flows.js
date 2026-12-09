@@ -32,7 +32,7 @@ export async function offerAction(offer, action) {
   const t = texts[action];
   const yes = await confirmDialog({ title: t.title, text: t.text, confirmLabel: t.label, danger: t.danger });
   if (!yes) return;
-  const result = svc.respondToOffer(offer.id, action);
+  const result = await svc.respondToOffer(offer.id, action);
   const messages = { accept: 'Teklif kabul edildi. Şimdi buluşma planlayın.', reject: 'Teklif reddedildi.', withdraw: 'Teklif geri çekildi.' };
   if (showResult(result, messages[action]) && action === 'accept') {
     const updated = svc.getOffer(offer.id);
@@ -55,8 +55,8 @@ function openCounterModal(offer, listing) {
     footer: html`<button class="btn btn--secondary" data-close>Vazgeç</button><button class="btn btn--primary" data-submit>Gönder</button>`,
     onMount(modal, close) {
       const input = modal.querySelector('#counter-amount');
-      const submit = () => {
-        const result = svc.respondToOffer(offer.id, 'counter', Number(input.value));
+      const submit = async () => {
+        const result = await svc.respondToOffer(offer.id, 'counter', Number(input.value));
         if (result.ok) { close(); showResult(result, 'Karşı teklif gönderildi.'); }
         else modal.querySelector('[data-error]').textContent = result.error;
       };
@@ -126,10 +126,10 @@ export function openMeetupModal(offer) {
         if (slot) state.slot = Number(slot.dataset.slot);
         if (point || day || slot) rerender();
       });
-      modal.querySelector('[data-submit]').addEventListener('click', () => {
+      modal.querySelector('[data-submit]').addEventListener('click', async () => {
         const error = !state.pointId ? 'Bir buluşma noktası seç.' : !state.slot ? 'Bir saat seç.' : null;
         if (error) { modal.querySelector('[data-error]').textContent = error; return; }
-        const result = svc.scheduleMeetup(offer.id, state.pointId, state.slot);
+        const result = await svc.scheduleMeetup(offer.id, state.pointId, state.slot);
         if (result.ok) {
           close();
           showResult(result, `Buluşma planlandı: ${pointName(state.pointId)}, ${formatDay(state.slot)} ${formatTime(state.slot)}`);
@@ -141,7 +141,7 @@ export function openMeetupModal(offer) {
 
 export async function cancelMeetupFlow(meetup) {
   const yes = await confirmDialog({ title: 'Buluşmayı iptal et', text: 'Karşı tarafa bildirim gidecek. Teklif kabul edilmiş olarak kalır, yeni bir saat seçebilirsiniz.', confirmLabel: 'İptal et', danger: true });
-  if (yes) showResult(svc.cancelMeetup(meetup.id), 'Buluşma iptal edildi.');
+  if (yes) showResult(await svc.cancelMeetup(meetup.id), 'Buluşma iptal edildi.');
 }
 
 /* ---------- satıldı ve puan ---------- */
@@ -153,7 +153,7 @@ export async function markSoldFlow(listing) {
     confirmLabel: 'Satıldı',
   });
   if (!yes) return;
-  const result = svc.markSold(listing.id);
+  const result = await svc.markSold(listing.id);
   if (showResult(result, 'Tebrikler, ürün satıldı!')) openRateModal(result.offer);
 }
 
@@ -179,8 +179,8 @@ export function openRateModal(offer) {
         score = Number(b.dataset.score);
         box.innerHTML = String(starsHtml());
       });
-      modal.querySelector('[data-submit]').addEventListener('click', () => {
-        const result = svc.rate(offer.id, score);
+      modal.querySelector('[data-submit]').addEventListener('click', async () => {
+        const result = await svc.rate(offer.id, score);
         if (result.ok) { close(); showResult(result, 'Teşekkürler, puanın kaydedildi.'); }
         else modal.querySelector('[data-error]').textContent = result.error;
       });
