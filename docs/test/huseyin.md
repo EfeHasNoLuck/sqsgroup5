@@ -94,13 +94,13 @@ Komut: `pip install lizard`, `lizard public/src/domain/trust.js` (UC7/UC8 satır
 
 ## 5. Kullanıcı testi
 
-**Yapılacak.** Takım dışından 1 kişiye UC7/UC8 yaptırılacak (insan tarafından), gözlem 5 satırda aşağıya yazılacak.
+**Gerçek kullanıcı testi yapılmadı** (takım dışı katılımcı zamanında ayarlanamadı). Yerine, açıkça etiketlenmiş bir **AI persona simülasyonu** yapıldı: [ux-simulasyon.md](ux-simulasyon.md). Üç persona (üç farklı model) canlı ekranlarda UC7/UC8 görevlerini bilişsel yürüme ile değerlendirdi; öne çıkan bulgular kod ve canlı ölçümle doğrulandı. Sonuç:
 
-1. _yapılacak_
-2. _yapılacak_
-3. _yapılacak_
-4. _yapılacak_
-5. _yapılacak_
+1. Persona iddialarının önemli bir kısmı yanlış çıktı (ör. "şikayetçiye sonuç bildirimi yok": aslında var); doğrulanmayanlar rapora alınmadı.
+2. Doğrulanan 5 UX bulgusu: moderasyon kararı geri alınamıyor (U1), fiyat düşüşü bilgisi yalnız boş favori listesinde görünüyor (U2), uyar/banla rehberi yok (U3), moderatör kartında satıcı geçmişi yok (U4), mobilde 36 px düğmeler (U5).
+3. Simülasyondan bağımsız canlı ölçümde gerçek hata: 375 px'te ilan detayı yatay taşıyor ([#42](https://github.com/EfeHasNoLuck/sqsgroup5/issues/42)).
+4. Sınırlılık: simülasyon gerçek davranışı kanıtlamaz, yalnızca hipotez üretir.
+5. Gerçek kullanıcı testi yapılırsa buraya eklenecek.
 
 ## 6. Bulunan hatalar
 
