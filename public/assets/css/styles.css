@@ -469,7 +469,10 @@ button { cursor: pointer; }
   .tiles, .trust { grid-template-columns: 1fr; }
   .tile { min-height: 0; }
   .campus { grid-template-columns: 1fr; gap: 36px; }
-  .detail { grid-template-columns: 1fr; gap: 32px; }
+  /* minmax(0, 1fr), düz 1fr değil: tek sütun izgarasının genişliği içerikten (ör. satıcı
+     kartındaki rozet, teklif formundaki min-width'li alan) etkilenip 375 px'te taşmasın
+     (#34, #42). */
+  .detail { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .detail__media { position: static; }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .section { padding-block: 72px; }
