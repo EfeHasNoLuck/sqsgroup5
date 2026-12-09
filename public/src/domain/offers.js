@@ -95,6 +95,24 @@ export function expireIfNeeded(offer, now) {
   return offer;
 }
 
+function applyCounter(current, actorId, { amount, listingPrice, now }) {
+  const amountError = validateAmount(amount, listingPrice);
+  if (amountError) return { ok: false, error: amountError };
+  if (amount === current.amount) return { ok: false, error: 'Karşı teklif mevcut tutardan farklı olmalı.' };
+  const status = current.status === OFFER_STATUS.PENDING ? OFFER_STATUS.COUNTERED : OFFER_STATUS.PENDING;
+  return {
+    ok: true,
+    offer: {
+      ...current,
+      amount,
+      status,
+      updatedAt: now,
+      expiresAt: now + LIMITS.offerTtlMs,
+      history: [...current.history, { action: 'counter', by: actorId, amount, at: now }],
+    },
+  };
+}
+
 // Sonuç: { ok: true, offer } ya da { ok: false, error }
 export function transitionOffer(offer, action, actorId, { amount, listingPrice, now }) {
   const current = expireIfNeeded(offer, now);
@@ -108,23 +126,7 @@ export function transitionOffer(offer, action, actorId, { amount, listingPrice, 
   const role = actorId === current.sellerId ? 'seller' : actorId === current.buyerId ? 'buyer' : null;
   if (role !== requiredRole) return { ok: false, error: 'Bu işlemi yapmaya yetkin yok.' };
 
-  if (action === 'counter') {
-    const amountError = validateAmount(amount, listingPrice);
-    if (amountError) return { ok: false, error: amountError };
-    if (amount === current.amount) return { ok: false, error: 'Karşı teklif mevcut tutardan farklı olmalı.' };
-    const status = current.status === OFFER_STATUS.PENDING ? OFFER_STATUS.COUNTERED : OFFER_STATUS.PENDING;
-    return {
-      ok: true,
-      offer: {
-        ...current,
-        amount,
-        status,
-        updatedAt: now,
-        expiresAt: now + LIMITS.offerTtlMs,
-        history: [...current.history, { action, by: actorId, amount, at: now }],
-      },
-    };
-  }
+  if (action === 'counter') return applyCounter(current, actorId, { amount, listingPrice, now });
 
   return {
     ok: true,

@@ -15,11 +15,12 @@ export function canMarkSold(listing, offers, userId) {
   return null;
 }
 
+const isValidScore = (score) => Number.isInteger(score) && score >= 1 && score <= 5;
+const isCompletedSale = (offer, listing) => offer?.status === OFFER_STATUS.ACCEPTED && listing?.status === LISTING_STATUS.SOLD;
+
 export function validateRating({ score, raterId, offer, listing, existingRatings = [] }) {
-  if (!Number.isInteger(score) || score < 1 || score > 5) return 'Puan 1 ile 5 arasında olmalı.';
-  if (!offer || offer.status !== OFFER_STATUS.ACCEPTED || listing?.status !== LISTING_STATUS.SOLD) {
-    return 'Sadece tamamlanmış bir alışveriş puanlanabilir.';
-  }
+  if (!isValidScore(score)) return 'Puan 1 ile 5 arasında olmalı.';
+  if (!isCompletedSale(offer, listing)) return 'Sadece tamamlanmış bir alışveriş puanlanabilir.';
   if (raterId !== offer.buyerId && raterId !== offer.sellerId) return 'Bu alışverişin tarafı değilsin.';
   if (existingRatings.some((r) => r.offerId === offer.id && r.raterId === raterId)) {
     return 'Bu alışverişi zaten puanladın.';
