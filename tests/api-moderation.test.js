@@ -131,3 +131,15 @@ test('bildirimler: yalnızca kendi bildirimleri okundu olur, giriş şart', asyn
   assert.equal((await getById(env.DB, 'notifications', 'nx2')).read, false);
   assert.equal((await callApi(notifications, env, { action: 'yok' }, { cookie: await loginAs(env, 'u1') })).status, 400);
 });
+
+test('profil raporunda uyarı ve ban doğrudan raporlanan kullanıcıya uygulanır', async () => {
+  const env = createEnv();
+  const mod = await loginAs(env, 'mod');
+  await insert(env.DB, 'reports', { id: 'r2', reporterId: 'u1', target: { type: 'user', id: 'u3', ownerId: 'u3' }, reason: 'spam', note: '', status: 'open', createdAt: 1 });
+  await insert(env.DB, 'reports', { id: 'r3', reporterId: 'u1', target: { type: 'user', id: 'u4', ownerId: 'u4' }, reason: 'spam', note: '', status: 'open', createdAt: 2 });
+  assert.equal((await decide(env, mod, 'r2', 'warn_user')).status, 200);
+  assert.ok(await first(env.DB, "SELECT 1 FROM notifications WHERE userId = 'u3' AND text LIKE 'Moderasyon uyarısı%'"));
+  assert.equal((await decide(env, mod, 'r3', 'ban_user')).status, 200);
+  assert.equal((await getById(env.DB, 'users', 'u4')).status, 'banned');
+  assert.deepEqual(await all(env.DB, "SELECT * FROM listings WHERE sellerId = 'u4' AND status = 'active'"), []);
+});
