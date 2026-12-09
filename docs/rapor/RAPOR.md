@@ -135,7 +135,7 @@ Komut: `npm run test:coverage` (`node --test --experimental-test-coverage`, Node
 | **Kara kutu – UC7 & UC8** *(Hüseyin)* | `docs/test/huseyin.md` | 32 senaryo (18 UC7, 14 UC8; `dev:api` + 375 px): **31/32 geçti** (K7-08 o aşamada şifreli giriş dalda olmadığı için koşulamadı), hata bulunmadı. |
 | **Arayüz, Mobil & Erişilebilirlik** *(Bera)* | `docs/test/arayuz.md` | Tüm rotalar 375 / 768 / 1280 px + Tab/odak/WCAG kontrast/alt-metin/form etiketi kontrolü; 4 küçük CSS/erişilebilirlik hatası düzeltildi; **Playwright `npm run test:ui` 5/5 geçti** (`1.9s`). |
 | **Canlı Duman Testi** *(Hüseyin)* | `docs/test/deploy.md` | `https://sqsgroup5.pages.dev` (gerçek uzak D1) üzerinde `scripts/smoke-live.mjs`: **20/20 API kontrolü geçti** (`ok: true`, ortak D1, 403/401, Türkçe arama, teklif, rapor, moderasyon, favori/fiyat düşüşü). *(D9 375 px canlı elle kontrol ve kilit testi canlı demo hesaplarını kilitlememek için birim/yerel testlerle doğrulandı.)* |
-| **Kullanıcı Testi / UX Simülasyonu** | `docs/test/ux-simulasyon.md` | Takım dışı gerçek kullanıcı testleri teslim takvimi nedeniyle henüz tamamlanmamıştır (üye raporlarında açıkça belirtildi). Ön değerlendirme amacıyla UC7/UC8 için 3 AI persona bilişsel yürütmesi yapılmış, kodla doğrulanmayan 6 yanlış iddia elenmiş, 5 küçük UX iyileştirme önerisi ve canlı ölçümde `#42` 375 px taşma hatası tespit edilmiştir *(gerçek kullanıcı testi yerine geçmediği belgede açıkça etiketlenmiştir)*. |
+| **Kullanıcı Testi & UX Simülasyonu** | `docs/test/hamza.md`, `ux-simulasyon.md` | **Gerçek kullanıcı testi (Hamza, UC4/Buluşma/UC5):** Takım dışı 1 anonim gönüllü (Windows, Opera, `dev:api`) 3 görevi **1–2 dk** içinde yardım almadan tamamladı; "Teklifler" sekmesini ilk birkaç saniye fark edememesi ve satıcının alıcıyı puanlamasını garip bulması iyileştirme notu olarak kaydedildi (puanlama penceresine karşılıklı güven açıklaması eklenebilir). **UX simülasyonu (Hüseyin, UC7/UC8):** Takım dışı test yapılamadığı için etiketli 3 AI persona bilişsel yürütmesi yapılmış, 6 yanlış iddia elenmiş, 5 küçük UX önerisi ve canlı ölçümde `#42` hatası yakalanmıştır *(gerçek kullanıcı testi yerine geçmediği belgede açıkça etiketlidir)*. |
 
 ---
 
@@ -155,7 +155,7 @@ Komut: `npm run test:coverage` (`node --test --experimental-test-coverage`, Node
 1. **Kapsam tek başına yeterli değil:** %100 dal kapsamına rağmen güvenlik açığı (`#24`), mobil taşma (`#34`, `#42`) ve alt bilgi metin hatası (`#35`) yalnızca canlı tarayıcı kara kutu testleriyle yakalandı.
 2. **Süreç iyileştirmesi:** Paralel PR'larda ortak `docs/AI-KULLANIMI.md` dosyasının sürekli çakışma üretmesi üzerine kişi başına dosya yapısına (`docs/ai-kullanimi/<ad>.md`, PR `#45`) geçilerek çakışma kökten çözüldü.
 3. **Kök neden odaklı düzeltme:** İki farklı üyenin raporladığı `#34` ve `#42` hataları tek bir CSS Grid mimari düzeltmesiyle (`minmax(0, 1fr)`) kalıcı çözüldü.
-4. **Bilinen sınırlılıklar:** Gerçek e-posta gönderimi yok (demo kodu ekranda), takım dışı gerçek kullanıcı testleri ve opsiyonel `#15` kampüs fotoğraf galerisi kapsam/takvim gereği ileri çalışma olarak bırakıldı.
+4. **Bilinen sınırlılıklar:** Gerçek e-posta gönderimi yok (demo kodu ekranda); UC4/Buluşma/UC5 için 1 gerçek kullanıcı testi tamamlanmış olup diğer UC'lerdeki geniş kullanıcı testleri ve opsiyonel `#15` kampüs fotoğraf galerisi kapsam/takvim gereği ileri çalışma olarak bırakıldı.
 
 ---
 
