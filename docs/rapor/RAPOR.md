@@ -1,143 +1,209 @@
-# Kampüs Pazarı – SWE401 Final Proje Raporu
+# Kampüs Pazarı – SWE401 Yazılım Kalite Standartları Final Raporu
 
-**Ders:** SWE401 Yazılım Kalite Standartları (SQS) · **Üniversite:** İstanbul Sağlık ve Teknoloji Üniversitesi (İSTÜN)  
-**Grup:** Grup 5 · **Depo:** https://github.com/EfeHasNoLuck/sqsgroup5 · **Canlı Demo:** https://sqsgroup5.pages.dev  
-**Sayfa Sınırı:** En fazla **20 sayfa** (kaynakça dahil; ekler hariç/uygun ölçüde).
-
-> **Durum Notu (İskelet – Issue #9):** Bu belge final rapor iskeletidir. Bölüm 1–3 ve mevcut test/metrik bulguları doldurulmuştur; `[EKLENECEK]` işaretli alanlar ekip üyelerinin kalan test raporları (`bera.md`, `arayuz.md`), kullanıcı testleri, son `npm run quality` çıktısı ve DIR dosyaları (`docs/dir/*.md`) birleşince tamamlanıp tek PDF/DOCX olarak dışa aktarılacaktır.
+**Üniversite:** İstanbul Sağlık ve Teknoloji Üniversitesi (İSTÜN) · **Ders:** SWE401 Yazılım Kalite Standartları (SQS)  
+**Grup:** Grup 5 · **Tarih:** 10 Aralık 2026  
+**GitHub Deposu:** https://github.com/EfeHasNoLuck/sqsgroup5 · **Canlı Demo:** https://sqsgroup5.pages.dev
 
 ---
 
 ## 1. Ekip Üyeleri ve Katkılar (Team Members and Contributions)
 
-| Üye | GitHub | Rol | Sorumlu UC'ler | Tamamlanan / Aktif Issue ve PR'lar |
-| --- | --- | --- | --- | --- |
-| **Ahmed Hamza Kerman** | `@Hamza-Kerman` | Project Lead / Scrum Master | UC4 Teklif, Kampüste Buluşma, UC5 Satıldı + Puan | `#6` (PR `#33` merge), `#7` (test/kapsam/McCabe + `#34`), `#8` (Phase 2), `#9` (final rapor), `#10` (DIR); Hüseyin'in PR `#27`, `#28`, `#29`, `#31`, `#32` inceleme ve merge |
-| **Efe Saygılı** | `@EfeHasNoLuck` | Backend Lead · Güvenlik | UC1 Kayıt/Giriş, UC6 Raporlama | `#1` (PR `#23`), `#2` (PR `#26`), `#3` (PR `#25`), `#4` (PR `#22` + `#24`), `#5` (DIR); Hamza'nın PR `#33` inceleme ve merge |
-| **Bera Çevik** | `@beracvk` | Frontend & UX Lead | UC2 İlan, UC3 Arama/Filtre, UI/Mobil | `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#34` *(PR'lar birleştikçe güncellenecek)* |
-| **Hüseyin Can Çaltı** | `@huseyincancalti` | QA Lead | UC7 Moderasyon, UC8 Favoriler, Kalite Aracı, Deploy | `#20` (PR `#27`), `#17` (PR `#28`), `#18` (PR `#29`), `#19` (PR `#31`), `#21` (PR `#32`) |
+### 1.1 Görev ve Katkı Özeti Tablosu
 
-*Üye bazlı ~1 sayfalık katkı özetleri `docs/rapor/<ad>.md` dosyalarından derlenir:*
-- `docs/rapor/hamza.md` *(Issue `#10`)*
-- `docs/rapor/efe.md` *(Issue `#5` – `[EKLENECEK]`)*
-- `docs/rapor/bera.md` *(Issue `#16` – `[EKLENECEK]`)*
-- `docs/rapor/huseyin.md` *(PR `#32` ile eklendi – birleştirme aşamasında özetlenecek)*
+| Üye | GitHub | Rol | Sorumlu UC'ler | Issue / PR Katkıları |
+| --- | --- | --- | --- | --- |
+| **Ahmed Hamza Kerman** | `@Hamza-Kerman` | Project Lead / Scrum Master | UC4 Teklif, Buluşma, UC5 Satıldı + Puan | `#6` (PR `#33`), `#7` (PR `#39`, `#34` bug), `#8` (PR `#40`), `#9` (PR `#41` + final derleme), `#10` (PR `#36`), `#35` (PR `#49`); Hüseyin'in PR `#27–#29`, `#31–#32`, `#38`, `#43`, `#45` ve Bera'nın `#46–#48` merge'leri |
+| **Efe Saygılı** | `@EfeHasNoLuck` | Backend Lead · Güvenlik | UC1 Kayıt/Giriş, UC6 Raporlama | `#1` Altyapı (PR `#23`), `#2` UC1 (PR `#26`, `#24` düzeltmesi), `#3` UC6 (PR `#25`), `#4` Testler (PR `#22`), `#5` DIR, PR `#44`; Cloudflare D1 kurulumu; Hamza'nın PR `#33`, `#36`, `#39–#41`, `#49` inceleme ve merge'leri |
+| **Bera Çevik** | `@beracvk` | Frontend & UX Lead | UC2 İlan, UC3 Arama/Filtre, UI/Mobil | `#11`–`#12` UC2/UC3 sunucu doğrulama, `#13` Testler + McCabe sadeleştirme (PR `#37`, `#35` bug), `#14` Playwright + erişilebilirlik (PR `#46`), `#34`+`#42` mobil taşma düzeltmesi (PR `#47`), `#16` DIR (PR `#48`) |
+| **Hüseyin Can Çaltı** | `@huseyincancalti` | QA Lead | UC7 Moderasyon, UC8 Favoriler, Kalite Aracı, Deploy | `#20` `npm run quality` (PR `#27`), `#17` UC7/UC8 sunucu (PR `#28`), `#18` Testler (PR `#29`), `#19` Deploy + canlı duman testi `smoke-live.mjs` (PR `#31`, `#38`), `#21` DIR (PR `#32`), UX simülasyonu (PR `#43`, `#42` bug), kişi başı AI kaydı (PR `#45`) |
+
+*Akran inceleme halkası:* Hamza → Efe → Bera → Hüseyin → Hamza. Her PR yazar dışı bir üye tarafından kontrol edilmiş, tüm PR'lar yeşil CI sonrasında **merge commit** ile `main`'e birleştirilmiştir.
+
+### 1.2 Üye Bazlı Katkı Özetleri (`docs/rapor/*.md`)
+
+- **Ahmed Hamza Kerman (`docs/rapor/hamza.md`):** UC4 teklif durum makinesi (`offers.js`), 48 saatlik sunucu tarafı süre dolumu (`state.js`), haftalık müsaitlik ve çakışma/ana-giriş kontrollü kampüs buluşması (`meetups.js`) ile UC5 satıldı + karşılıklı puanlama (`ratings.js`) uç noktalarını ve istemci bağlantısını geliştirdi. 22 canlı kara kutu senaryosu koştu (375 px taşma hatası `#34`'ü yakaladı), `offers.js`/`meetups.js`/`trust.js` modüllerinde %100 dal kapsamına ulaştı, `transitionOffer` (11→8) ve `validateRating` (11→7) fonksiyonlarını sadeleştirdi. Phase 2 belgelerini (`#8`), final rapor iskeletini/birleştirmesini (`#9`) ve `#35` alt bilgi düzeltmesini tamamladı.
+- **Efe Saygılı (`docs/rapor/efe.md`):** Cloudflare Pages Functions + D1 ortak sunucu altyapısını (`migrations/0001_init.sql`, `_lib/db.js`, `_lib/auth.js`, `/api/state`, `core/api.js`, `store.js`, CI, `docs/SUNUCU.md`), UC1 kimlik doğrulamayı (`auth.js`: PBKDF2-SHA256, 6 haneli kod, D1'de 5 hatalı giriş kilidi, güvenli `next`) ve UC6 raporlamayı (`reports.js`: sunucuda hedef sahibi bulma, günlük 5 limit) yazdı. 22 kara kutu senaryosu koştu, hesap varlığı sızıntısını (B1, `#24`) yakalayıp düzeltti, `auth.js` ve `trust.js` dal kapsamını %100'e çıkardı.
+- **Bera Çevik (`docs/rapor/bera.md`):** UC2 ilan CRUD/görsel yükleme ve UC3 Türkçe-duyarsız arama/filtreleme sunucu uç noktalarını (`listings.js`) 6 kabul ölçütüyle doğruladı; 16 kara kutu senaryosu koştu (`#35` alt bilgi hatasını yakaladı), `domain/listings.js` McCabe karmaşıklığını (`validateListing` 17→8, `filterListings` 16→4, `matchesFilters` 11→10) düşürdü ve `api/listings.js` dal kapsamını %91,43'e çıkardı. 375/768/1280 px ve WCAG erişilebilirlik geçişini (`docs/test/arayuz.md`), 5 Playwright duman testini (`npm run test:ui`) ve `#34`/`#42` mobil grid taşma düzeltmesini (`minmax(0, 1fr)`) gerçekleştirdi.
+- **Hüseyin Can Çaltı (`docs/rapor/huseyin.md`):** QA Lead olarak görev dağılımı ve PR akışını koordine etti. UC7 moderasyon ve UC8 favori/bildirim uç noktalarını (`moderation.js`, `favorites.js`, `notifications.js`) %100 dal kapsamıyla geliştirdi; 32 kara kutu senaryosu koştu. Otomatik kalite ölçüm aracını (`scripts/quality.mjs`), canlı D1 deploy dokümanını ve 20/20 geçen canlı API duman testini (`scripts/smoke-live.mjs`), etiketli AI persona UX simülasyonunu (`docs/test/ux-simulasyon.md`, `#42` bug) ve çakışmayı önleyen kişi başı AI kayıt yapısını (`docs/ai-kullanimi/`) oluşturdu.
 
 ---
 
-## 2. Phase 1 – Proje Kapsamı ve Temel Mimari Kararlar
+## 2. Phase 1 – Proje Kapsamı, Amaç ve Mimari Kararlar
 
-- **Problem ve Amaç:** İSTÜN öğrencilerinin ders kitabı, laboratuvar önlüğü, elektronik ve yurt eşyalarını yalnızca üniversite içi doğrulanmış öğrenciler arasında, **ödeme ve kargo aracılığı olmadan**, kampüsteki güvenli ortak alanlarda yüz yüze takas/satış yapabilmesini sağlamak.
-- **Kapsam Sınırları:** Ödeme altyapısı, kargo takibi ve gerçek e-posta gönderimi kapsam dışıdır (doğrulama kodu demoda ekranda gösterilir).
-- **Katmanlı Mimari (`docs/ARCHITECTURE.md`):**
-  - `public/src/domain/` – DOM ve depolamadan tamamen bağımsız saf iş kuralları (birim testi + McCabe ölçüm katmanı).
-  - `public/src/services.js` – Arayüzün tek giriş noktası; tek tip `{ ok, error }` sözleşmesi.
-  - `public/src/core/store.js` & `api.js` – Repository deseni: sunucu varsa Cloudflare Pages Functions + D1 (`server` modu), yoksa `localStorage` (`local` demo modu).
-  - `functions/api/*` + `migrations/0001_init.sql` – Sunucu uç noktaları; aynı saf `domain/*` fonksiyonlarını doğrudan import ederek kural tekrarını önler.
-- **Teknoloji Seçimi:** Bağımlılıksız Vanilla JS (ES modülleri), Node.js `node:test` + `node:sqlite`, Cloudflare Pages Functions + D1.
+**Kampüs Pazarı**, İSTÜN öğrencilerinin ders kitabı, laboratuvar ekipmanı, elektronik ve yurt eşyalarını yalnızca üniversite e-postasıyla doğrulanmış öğrenciler arasında, **ödeme ve kargo aracılığı olmadan** elden teslimle alıp satabilmesi için tasarlanmıştır. Platform ödeme veya kargo tutmaz; yalnızca alıcı ile satıcıyı satıcının müsait olduğu bir saatte Sütlüce Kampüsü'ndeki 5 güvenli ortak noktadan birinde buluşturur.
+
+### 2.1 Katmanlı Mimari (`docs/ARCHITECTURE.md`)
+
+```text
+public/src/views/ (arayüz) ──▶ services.js ──▶ domain/ (saf iş kuralları)
+                                   │
+                                   └──▶ core/store.js ──▶ /api/* (Pages Functions + D1)
+                                                      └── localStorage (sunucusuz demo)
+```
+
+| Mimari Karar | Değerlendirilen Seçenekler | Seçilen Karar ve Gerekçe |
+| --- | --- | --- |
+| **Arayüz teknolojisi** | React/Vue + derleme · Vanilla JS (ES modülleri) | **Vanilla JS.** Sıfır üretim bağımlılığı ve derleme adımı; tedarik zinciri riski yok, her üye kodu doğrudan okuyabiliyor. |
+| **Sunucu ve dağıtım** | Ayrı Django sunucusu · Cloudflare Pages Functions + D1 | **Cloudflare Pages Functions + D1.** Her `main` merge'ünde otomatik yayın, sıfır maliyet; sunucu yokken `localStorage` yerel demo moduna güvenli düşüş. |
+| **Tek doğruluk kaynağı** | İstemci ve sunucuda ayrı doğrulama · Paylaşılan `domain/` | **Paylaşılan `public/src/domain/*`.** Sunucu uç noktaları aynı saf kuralları doğrudan import eder; kural sapması önlenir. |
+| **Teklif yönetimi** | Dağınık `if/else` · Açık durum makinesi | **Durum makinesi** (`domain/offers.js`). Durumlar, roller ve 48 saat süresi tek tabloda; testler doğrudan tablodan türetildi. |
+| **Test altyapısı** | Jest/Vitest · Yerleşik `node:test` + `node:sqlite` | **`node:test` + `node:sqlite`.** Ek bağımlılık yok; gerçek `0001_init.sql` şemasıyla bellekte D1 benzetimi saniyeler içinde çalışır. |
 
 ---
 
 ## 3. Phase 2 – Gereksinimler, Kalite Kapıları, Test Planı ve Risk Analizi
 
-*Ayrıntılı kaynaklar: `docs/phase2/GEREKSINIMLER.md`, `docs/phase2/KALITE-KAPILARI-VE-TEST-PLANI.md`, `docs/phase2/RISK-ANALIZI.md` (Issue `#8`).*
+*Ayrıntılı kaynaklar: `docs/phase2/GEREKSINIMLER.md`, `KALITE-KAPILARI-VE-TEST-PLANI.md`, `RISK-ANALIZI.md`.*
 
-- **Gereksinimler (UC1–UC8 + Kampüste Buluşma):** 8 ana kullanım senaryosu ve Phase 1'e göre eklenen kampüs buluşma akışı, çift yönlü teklif durum makinesi (48 saat kuralı), merkezi sınır değerleri (`domain/config.js`) ve sunucu tarafı yetki doğrulaması tanımlandı.
-- **Ölçülebilir Kalite Kapıları:** `npm test` %100 geçer, `domain/` ve `functions/` satır ve dal kapsamı **≥ %90**, fonksiyon başına McCabe **CCN ≤ 10**, 0 açık kritik hata, her PR'da zorunlu akran incelemesi ve yeşil CI.
-- **Güvenlik ve KVKK Risk Analizi:** Ödeme/IBAN/TCKN/GPS toplanmaz (veri minimizasyonu); PBKDF2-SHA256, HttpOnly/SameSite çerez, otomatik XSS escape, `'unsafe-inline'` olmayan CSP, EXIF temizleme, sunucu tarafı rol/sahiplik kontrolleri ve 5 kalabalık Sütlüce kampüs noktası kısıtı uygulanır.
+### 3.1 Gereksinimler Özeti (UC1–UC8 + Kampüste Buluşma)
+
+| UC | Kapsam ve Sahibi | Temel Kurallar ve Phase 1→4 İyileştirmeleri |
+| --- | --- | --- |
+| **UC1** | Kayıt ve Giriş *(Efe)* | Yalnızca `@istun.edu.tr` (taklit alan adları ret), 6 haneli kod (10 dk / 5 deneme), PBKDF2-SHA256 + tuz, D1'de 5 hatalı girişte 15 dk kilit, hesap varlığı sızdırmayan tek hata mesajı *(B1)*, uygulama içi `next`. |
+| **UC2** | İlan CRUD ve Görsel *(Bera)* | Başlık 3–80, açıklama 10–1000, fiyat ₺1–₺100.000, ≤ 5 MB JPG/PNG/WEBP (istemcide JPEG'e yeniden çizilerek EXIF temizlenir), yalnızca sahip düzenler/siler (`403`), fiyat düşüşünde favorileyenlere bildirim. |
+| **UC3** | Arama ve Filtreleme *(Bera)* | Yalnızca aktif ilanlar; Türkçe karakter duyarsız arama (`çanta`=`canta`), kategori/durum/fiyat aralığı (`min > max` ret) ve sıralama. |
+| **UC4** | Teklif & Karşı Teklif *(Hamza)* | İki yönlü durum makinesi (`pending ↔ countered → accepted/rejected/withdrawn/expired`), min %50 tutar, kendi ilanına yasak (`403`), kabulde diğer açık teklifler kapanır, 48 saat süre dolumu sunucuda hesaplanır. |
+| **UC4-B** | Kampüste Buluşma *(Hamza · P1→P3/4)* | Satıcı haftalık müsaitlik girer; alıcı kabul edilen teklifte 30 dk slot + 5 güvenli Sütlüce kampüs noktasından birini seçer; ana giriş ve çakışan slotlar sunucuda (`400`) reddedilir. |
+| **UC5** | Satıldı + Puanlama *(Hamza)* | Yalnızca satıcı + kabul edilmiş teklifle satıldı; planlı buluşmalar tamamlanır, favoriler düşer; iki taraf birbirine 1–5 arası 1 kez puan verir (`PRIMARY KEY (offerId, raterId)`). |
+| **UC6** | Raporlama *(Efe)* | İlan/profil raporu (`spam`/`uygunsuz`/`dolandiricilik`), not ≤ 500 karakter, kendi hedefi ve tekrar ret, günde en fazla 5 rapor; hedef sahibi sunucuda bulunur. |
+| **UC7** | Moderasyon *(Hüseyin)* | Yalnızca `moderator` (`403`); `remove_listing`, `warn_user`, `ban_user`, `dismiss` tek atomic `D1 batch` ile uygulanır (ilan kaldırma, oturum silme, teklif/favori/rapor temizliği). |
+| **UC8** | Favoriler & Bildirimler *(Hüseyin)* | Aktif ilanı favorileme, fiyat düşüşü ve işlem bildirimleri; pasif/satılan ilanlar favorilerden otomatik düşer; yalnızca kendi bildirimleri okundu işaretlenir. |
+
+### 3.2 Ölçülebilir Kalite Kapıları ve Test Planı
+
+- **Otomatik testler:** `npm test` %100 geçer (`0` hata), her PR'da GitHub Actions CI zorunlu.
+- **Kod kapsamı:** `public/src/domain/*` ve `functions/*` modül başına satır ve dal kapsamı **≥ %90**.
+- **Karmaşıklık:** Fonksiyon başına McCabe **CCN ≤ 10** (`lizard`, aşanlar sadeleştirilir veya belgelenir).
+- **Süreç ve güvenlik:** Her PR'da yazar dışı 1 üye incelemesi + kontrol listesi, 0 açık kritik hata, 375 px mobil uyum, inline script/style olmayan CSP ve her AI kullanımının kaydı (`docs/AI-KULLANIMI.md` / `docs/ai-kullanimi/<ad>.md`).
+
+### 3.3 Güvenlik ve KVKK Risk Analizi
+
+Ödeme/kargo olmadığı için **TCKN, kart, IBAN, adres, telefon ve GPS verisi hiç toplanmaz** (KVKK 6698 veri minimizasyonu). Temel azaltımlar (`docs/ARCHITECTURE.md` Bölüm 3):
+
+- **Kimlik ve oturum:** PBKDF2-SHA256 (100.000 tur + tuz), `HttpOnly; Secure; SameSite=Lax` çerez, `publicUser()` ile gizli alanların gizlenmesi, banlanan hesabın oturumlarının anında silinmesi.
+- **XSS, CSP ve erişim kontrolü:** Tüm HTML `core/dom.js` `html` şablonuyla otomatik escape edilir (`tests/dom.test.js`); `public/_headers` içinde `'unsafe-inline'` yok ve `frame-ancestors 'none'`; her API uç noktasında sunucu tarafı `requireUser`/`requireRole` ve sahiplik kontrolü (`401`/`403`).
+- **Fiziksel güvenlik ve dosya:** Yalnızca 5 kalabalık Sütlüce kampüs noktası (ana giriş sunucuda reddedilir), kapora uyarısı + raporlama, görsellerde yeniden çizimle EXIF temizliği.
 
 ---
 
-## 4. Phase 3 – Uygulama ve Güvenlik Tasarımı (Implementation)
+## 4. Phase 3 – Uygulama ve Sunucu Mimarisi
 
-- **Sunucu ve Veritabanı (`migrations/0001_init.sql`):** 10 tablo (`users`, `pending_registrations`, `sessions`, `listings`, `offers`, `meetups`, `ratings`, `reports`, `favorites`, `notifications`), `functions/_lib/db.js` ve `functions/_lib/auth.js` ortak altyapısı.
-- **Use Case Modülleri:**
-  - UC1 & UC6 (`auth.js`, `reports.js`) – Efe
-  - UC2 & UC3 (`listings.js`) – Bera
-  - UC4, Buluşma & UC5 (`offers.js`, `meetups.js`, `ratings.js`, `state.js`) – Hamza
-  - UC7 & UC8 (`moderation.js`, `favorites.js`, `notifications.js`) – Hüseyin
-- **Phase 2'ye Göre Uygulama İyileştirmeleri:** Haftalık müsaitlik tablosundan 30 dk slot üretimi ve sunucuda çakışma/ana giriş engeli; `GET /api/state` okumasında 48 saatlik teklif süre dolumu; atomic `D1 batch` işlemleri.
+- **Veritabanı Şeması (`migrations/0001_init.sql`):** 10 tablo (`users`, `pending_registrations`, `sessions`, `listings`, `offers`, `meetups`, `ratings`, `reports`, `favorites`, `notifications`). JSON sütunları (`availability`, `images`, `history`) ve `reports.target` dönüşümü `functions/_lib/db.js` içindeki `toRow`/`fromRow` ile yönetilir.
+- **API Sözleşmesi (`docs/SUNUCU.md`):** Her alan `functions/api/<alan>.js` dosyasında `POST /api/<alan> { action, ... }` kalıbını kullanır (`auth.js`, `listings.js`, `offers.js`, `meetups.js`, `ratings.js`, `reports.js`, `moderation.js`, `favorites.js`, `notifications.js`); `GET /api/state` oturum sahibine göre süzülmüş durumu ve 48 saat süresi dolan tekliflerin güncel halini döner; `GET /api/listings` sunucuda filtreleme yapar.
+- **İstemci Entegrasyonu:** `public/src/services.js` içindeki her yazma fonksiyonu `store.isServer()` true iken `store.remote(api.call(...))` ile sunucuya gider ve başarıda `/api/state`'i yeniler; sunucu yoksa yerel `localStorage` demosu çalışmaya devam eder. Alt bilgi metni de `renderFooter(store.isServer())` ile moda göre doğru bilgi verir (`#35`).
 
 ---
 
-## 5. Phase 4 – Doğrulama, Testler, Kapsam, McCabe ve Yayınlama
+## 5. Phase 4 – Doğrulama, Testler, Kapsam, McCabe ve Canlı Yayın
 
-*Kaynaklar: `docs/test/efe.md`, `docs/test/huseyin.md`, `docs/test/hamza.md`, `docs/test/bera.md` (`[EKLENECEK]`), `docs/test/arayuz.md` (`[EKLENECEK]`), `docs/test/OLCUM.md`, `docs/test/deploy.md`.*
+### 5.1 Otomatik Birim / API Testleri ve Dal Kapsamı (Final `main` — 10 Aralık 2026)
 
-### 5.1 Otomatik Test ve Kapsam Özeti
-- `[SON BİRLEŞTİRME]` Tüm PR'lar `main`'e birleştikten sonra son `npm run quality` çıktısı (`docs/test/OLCUM.md`) buraya tablo olarak eklenecektir.
-- Mevcut ara durum (UC1, UC2/UC3, UC4/UC5, UC6, UC7/UC8): `domain/auth.js`, `offers.js`, `meetups.js`, `trust.js` %100 satır ve %100 dal kapsamına ulaştı; `functions/api/*` modülleri %92–100 dal kapsamında.
+Komut: `npm run test:coverage` (`node --test --experimental-test-coverage`, Node v26.15.0). Sonuç: **100/100 test geçti (0 hata, 534 ms)**. **Kapsam aşımı: 0** — tüm `domain/` ve `functions/` modülleri ≥ %90 hedefinin üzerindedir:
 
-### 5.2 Kara Kutu ve Kullanıcı Testleri
-- **Efe (`docs/test/efe.md`):** UC1 (11/12 geçti, B1 `#24` yakalandı ve `#2`'de düzeltildi), UC6 (10/10 geçti). Kullanıcı testi: `[EKLENECEK]`.
-- **Hüseyin (`docs/test/huseyin.md`):** UC7 (17/18 geçti, 1 koşulamadı), UC8 (14/14 geçti). Kullanıcı testi: `[EKLENECEK]`.
-- **Hamza (`docs/test/hamza.md`):** UC4 + Buluşma + UC5 (21/22 geçti, 375 px mobil taşma hatası B2 `#34` yakalandı). Kullanıcı testi: `[EKLENECEK]`.
-- **Bera (`docs/test/bera.md` & `arayuz.md`):** `[EKLENECEK]`.
+| Modül | Satır % | Dal % | Fonksiyon % | Modül | Satır % | Dal % | Fonksiyon % |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| `domain/auth.js` | 100.00 | **100.00** | 100.00 | `api/auth.js` | 100.00 | **92.31** | 100.00 |
+| `domain/config.js` | 95.71 | **100.00** | – | `api/favorites.js` | 100.00 | **100.00** | 100.00 |
+| `domain/listings.js` | 100.00 | **96.15** | 100.00 | `api/listings.js` | 100.00 | **91.43** | 100.00 |
+| `domain/meetups.js` | 100.00 | **100.00** | 100.00 | `api/meetups.js` | 100.00 | **93.75** | 100.00 |
+| `domain/offers.js` | 100.00 | **100.00** | 100.00 | `api/moderation.js` | 100.00 | **100.00** | 100.00 |
+| `domain/trust.js` | 100.00 | **100.00** | 100.00 | `api/notifications.js` | 100.00 | **100.00** | 100.00 |
+| `_lib/auth.js` | 100.00 | **96.43** | 100.00 | `api/offers.js` | 100.00 | **94.74** | 100.00 |
+| `_lib/db.js` | 100.00 | **92.31** | 100.00 | `api/ratings.js` | 100.00 | **92.86** | 100.00 |
+| `api/reports.js` | 100.00 | **95.83** | 100.00 | `api/state.js` | 100.00 | **100.00** | 100.00 |
 
-### 5.3 McCabe Çevrimsel Karmaşıklık Analizi (`lizard`)
-- `transitionOffer` (`offers.js`: 11 → 8) ve `validateRating` (`trust.js`: 11 → 7) sadeleştirilerek eşik (≤ 10) altına indirildi.
-- `moderation.js` → `decide` (CCN 11) ve `listings.js` (`validateListing` 17, `filterListings` 16) yorumları son `docs/test/OLCUM.md` çıktısıyla kesinleştirilecek.
+### 5.2 McCabe Çevrimsel Karmaşıklık (`lizard 1.26.1`)
 
-### 5.4 Canlı Yayın ve Duman Testi (`docs/test/deploy.md`)
-- Canlı adres: https://sqsgroup5.pages.dev (Cloudflare Pages + D1). Uzak D1 şema/seed yüklemesi sonrası canlı duman testi sonuçları `[EKLENECEK]`.
+`public/src/domain` ve `functions` altındaki toplam **195 fonksiyon** analiz edildi (**194/195 fonksiyon CCN ≤ 10**):
+
+| Fonksiyon | Dosya | İlk CCN | Son CCN | Yapılan İşlem / Yorum |
+| --- | --- | ---: | ---: | --- |
+| `validateListing` | `domain/listings.js` | 17 | **8** | `collectListingErrors` (6) ve `priceError` (4) yardımcılarına bölündü (Bera, PR `#37`). |
+| `filterListings` | `domain/listings.js` | 16 | **4** | `priceRangeError` (6), `matchesFilters` (10) ve `matchesTerms` (2) ayrıştırıldı (Bera). |
+| `matchesFilters` *(eski anon.)* | `domain/listings.js` | 11 | **10** | Adlandırıldı ve sınır (10) içine çekildi (Bera). |
+| `transitionOffer` | `domain/offers.js` | 11 | **8** | Karşı teklif bloğu `applyCounter` (4) fonksiyonuna ayrıldı (Hamza, PR `#39`). |
+| `validateRating` | `domain/trust.js` | 11 | **7** | `isValidScore` (3) ve `isCompletedSale` (2) ayrıştırıldı (Hamza, PR `#39`). |
+| `decide` | `functions/api/moderation.js` | 11 | **11 ⚠** | Eşiği 1 aşan tek fonksiyon: 4 moderasyon kararının yan etkilerini tek atomic `D1 batch`'te toplar, iç içe dallanma yok, %100 dal kapsamlı; sade kalması için bilinçli bırakıldı (Hüseyin). |
+
+### 5.3 Kara Kutu, Arayüz (Playwright), UX Simülasyonu ve Canlı Duman Testleri
+
+| Test Katmanı | Belge | Kapsam ve Sonuç |
+| --- | --- | --- |
+| **Kara kutu – UC1 & UC6** *(Efe)* | `docs/test/efe.md` | 22 senaryo (12 UC1, 10 UC6; 375 px dahil): **21/22 geçti**, 1 güvenlik hatası (B1 `#24`) bulundu ve `#2`'de düzeltildi. |
+| **Kara kutu – UC2 & UC3** *(Bera)* | `docs/test/bera.md` | 16 senaryo (9 UC2, 7 UC3; `dev:api` + 375 px): **16/16 geçti**; kapsam dışı alt bilgi hatası (`#35`) raporlandı ve PR `#49`'da düzeltildi. |
+| **Kara kutu – UC4, Buluşma, UC5** *(Hamza)* | `docs/test/hamza.md` | 22 senaryo (`dev:api` + 375 px): **21/22 geçti**; 375 px `.offer-box` taşması (B2 `#34`) bulundu ve PR `#47`'de düzeltildi. |
+| **Kara kutu – UC7 & UC8** *(Hüseyin)* | `docs/test/huseyin.md` | 32 senaryo (18 UC7, 14 UC8; `dev:api` + 375 px): **31/32 geçti** (K7-08 o aşamada şifreli giriş dalda olmadığı için koşulamadı), hata bulunmadı. |
+| **Arayüz, Mobil & Erişilebilirlik** *(Bera)* | `docs/test/arayuz.md` | Tüm rotalar 375 / 768 / 1280 px + Tab/odak/WCAG kontrast/alt-metin/form etiketi kontrolü; 4 küçük CSS/erişilebilirlik hatası düzeltildi; **Playwright `npm run test:ui` 5/5 geçti** (`1.9s`). |
+| **Canlı Duman Testi** *(Hüseyin)* | `docs/test/deploy.md` | `https://sqsgroup5.pages.dev` (gerçek uzak D1) üzerinde `scripts/smoke-live.mjs`: **20/20 API kontrolü geçti** (`ok: true`, ortak D1, 403/401, Türkçe arama, teklif, rapor, moderasyon, favori/fiyat düşüşü). *(D9 375 px canlı elle kontrol ve kilit testi canlı demo hesaplarını kilitlememek için birim/yerel testlerle doğrulandı.)* |
+| **Kullanıcı Testi / UX Simülasyonu** | `docs/test/ux-simulasyon.md` | Takım dışı gerçek kullanıcı testleri teslim takvimi nedeniyle henüz tamamlanmamıştır (üye raporlarında açıkça belirtildi). Ön değerlendirme amacıyla UC7/UC8 için 3 AI persona bilişsel yürütmesi yapılmış, kodla doğrulanmayan 6 yanlış iddia elenmiş, 5 küçük UX iyileştirme önerisi ve canlı ölçümde `#42` 375 px taşma hatası tespit edilmiştir *(gerçek kullanıcı testi yerine geçmediği belgede açıkça etiketlenmiştir)*. |
 
 ---
 
 ## 6. Phase 5 – Kalite Sorunları, Hata Takibi ve Çıkarılan Dersler
 
-### 6.1 Yakalanan Hatalar
-| No | Issue | Bulunduğu Test | Özet | Durum |
-| --- | --- | --- | --- | --- |
-| B1 | `#24` | `docs/test/efe.md` (T1-09) | Hatalı giriş mesajı kalan deneme sayısını göstererek hesabın kayıtlı olup olmadığını sızdırıyordu | `#2` (PR `#26`) içinde sabit genel mesajla düzeltildi |
-| B2 | `#34` | `docs/test/hamza.md` (T4-08) | 375 px mobil görünümde `#/ilan/l1` `.offer-box` yatay taşıyor (`right=415px`) | Açık (`beracvk` atandı) |
+### 6.1 Tespit Edilen ve Çözülen Hatalar
 
-### 6.2 Çıkarılan Dersler
-1. **Kara kutu testinin değeri:** Birim testleri %100 geçse bile B1 (hesap numaralandırma) ve B2 (375 px mobil taşma) yalnızca canlı tarayıcı kara kutu testlerinde yakalandı.
-2. **Ortak `domain/` katmanı:** Aynı saf kuralların hem istemci hem Cloudflare Functions sunucusunda kullanılması kural sapmasını önledi ve test/McCabe ölçümünü kolaylaştırdı.
-3. **Paralel PR yönetimi:** Tüm PR'ların `docs/AI-KULLANIMI.md` tablosuna satır eklemesi küçük birleştirme çakışmaları doğurdu; kısa dallar ve hızlı inceleme halkasıyla çözüldü.
+| Issue | Kaynak | Özet | Kök Neden ve Çözüm | Durum |
+| --- | --- | --- | --- | --- |
+| **#24** (B1) | `efe.md` (T1-09) | Kayıtlı hesapta "Kalan deneme: 4" yazıp kayıtsızda yazmaması (hesap numaralandırma) | `services.js` / `api/auth.js` tek sabit mesaj + 401 + sabit süreli özetleme (PR `#26`) | **Kapalı** |
+| **#34** & **#42** | `hamza.md` (T4-08), `ux-simulasyon.md` | 375 px mobilde ilan detay sayfasında `.offer-box`/`.seller` yatay taşması | `.detail` grid'de düz `1fr` yerine `minmax(0, 1fr)` + `.seller { flex-wrap: wrap }` (PR `#47`) | **Kapalı** |
+| **#35** | `bera.md` | Sunucu modunda alt bilginin "Veriler yalnızca bu tarayıcıda saklanır" demesi | `renderFooter(store.isServer())` `store.init()` sonrasına alındı ve moda göre ayrıldı (PR `#49`) | **Kapalı** |
+| **PR `#46` (4 CSS)** | `arayuz.md` | 768 px moderatör menüsü taşması, düşük adım kontrastı (3.62:1), görünmeyen arama odağı (1.5:1) | Breakpoint 860 px, `--muted` (5.07:1), `:focus-visible` restorasyonu (PR `#46`) | **Kapalı** |
+
+### 6.2 Çıkarılan Dersler ve Sınırlılıklar
+
+1. **Kapsam tek başına yeterli değil:** %100 dal kapsamına rağmen güvenlik açığı (`#24`), mobil taşma (`#34`, `#42`) ve alt bilgi metin hatası (`#35`) yalnızca canlı tarayıcı kara kutu testleriyle yakalandı.
+2. **Süreç iyileştirmesi:** Paralel PR'larda ortak `docs/AI-KULLANIMI.md` dosyasının sürekli çakışma üretmesi üzerine kişi başına dosya yapısına (`docs/ai-kullanimi/<ad>.md`, PR `#45`) geçilerek çakışma kökten çözüldü.
+3. **Kök neden odaklı düzeltme:** İki farklı üyenin raporladığı `#34` ve `#42` hataları tek bir CSS Grid mimari düzeltmesiyle (`minmax(0, 1fr)`) kalıcı çözüldü.
+4. **Bilinen sınırlılıklar:** Gerçek e-posta gönderimi yok (demo kodu ekranda), takım dışı gerçek kullanıcı testleri ve opsiyonel `#15` kampüs fotoğraf galerisi kapsam/takvim gereği ileri çalışma olarak bırakıldı.
 
 ---
 
 ## 7. DIR (Design, Implementation, Review) Beyanı
 
-Ders kuralları gereği tüm AI kullanımları `docs/AI-KULLANIMI.md` tablosuna tarih, araç, amaç, çıktı ve insan doğrulamasıyla kaydedilmiştir. Üye bazlı DIR beyanları son birleştirmede aşağıdaki dosyalardan alınacaktır:
-- `docs/dir/hamza.md` *(Issue `#10`)*
-- `docs/dir/efe.md` *(Issue `#5` – `[EKLENECEK]`)*
-- `docs/dir/bera.md` *(Issue `#16` – `[EKLENECEK]`)*
-- `docs/dir/huseyin.md` *(PR `#32` ile hazır)*
+Ders kuralları gereği projedeki her AI kullanımı tarih, araç/model, amaç, çıktı ve insan doğrulamasıyla kayıt altına alınmıştır (`docs/AI-KULLANIMI.md`, `docs/ai-kullanimi/huseyin.md`, `docs/ai-kullanimi/hamza.md` ve üye bazlı `docs/dir/hamza.md`, `efe.md`, `bera.md`, `huseyin.md`).
+
+| Üye | Kullanılan AI Araç ve Modelleri | Design (D) | Implementation (I) | Review (R) |
+| --- | --- | --- | --- | --- |
+| **Hamza** (`docs/dir/hamza.md`) | Google Antigravity (Gemini) | UC4/UC5/buluşma uç noktaları, Phase 2 belgeleri ve final rapor yapısı belirlendi | `offers.js`, `meetups.js`, `ratings.js`, `state.js`, `#7` test/McCabe, `#8`–`#10`, `#35` üretildi | `npm test` (94–100), `test:coverage`, `lizard`, canlı `dev:api` 22 senaryo doğrulandı; Hüseyin & Bera PR'ları incelenip merge edildi |
+| **Efe** (`docs/dir/efe.md`) | Claude Code (Claude Opus), OpenAI Codex CLI (demo görselleri) | Phase 1–2 kuralları verildi; D1 + `store.remote` ve `node:sqlite` kalıbı seçildi | Altyapı (`#1`), UC1 (`#2`), UC6 (`#3`), `#4` testleri ve `#5` DIR yazıldı | Testler (`npm test`), canlı `wrangler pages dev` denemeleri, B1 (`#24`) onayı ve Hamza'nın PR incelemeleri yapıldı |
+| **Bera** (`docs/dir/bera.md`) | Claude Code (Claude Sonnet 5) | UC2/UC3 kabul ölçütleri, Playwright smoke ve 375/768 px kontrol listesi planlandı | `bera.md`, `arayuz.md`, `smoke.spec.js`, McCabe bölmesi, `#34`/`#42` CSS ve `#16` DIR üretildi | `npm test`, `npm run test:ui` (5/5), `lizard` ve 375/768 px `scrollWidth` ölçümleri doğrulandı |
+| **Hüseyin** (`docs/dir/huseyin.md`) | Claude Code (Sonnet 5.5), agy CLI (Gemini 4 Neon, Carbon, Hydrogen) | `quality.mjs` eşikleri, UC7/UC8 kuralları, deploy duman testi ve kişi başı AI kayıt yapısı belirlendi | `moderation/favorites/notifications.js`, `quality.mjs`, `smoke-live.mjs`, `ux-simulasyon.md` üretildi | `npm test`, 32 kara kutu senaryosu, canlı 20/20 duman testi ve persona bulgularının kod/ekran doğrulaması yapıldı |
+
+**Genel Beyan:** Yapay zekâ araçları kodlama, test üretimi, statik analiz ve dokümantasyon taslaklarında yardımcı olarak kullanılmıştır; tüm mimari kararlar, kabul ölçütleri, gerçek komut/tarayıcı doğrulamaları ve çapraz PR onayları ekip üyelerinin sorumluluğunda gerçekleştirilmiştir.
 
 ---
 
 ## 8. Kaynakça (References)
 
-1. OWASP Foundation, *OWASP Top 10:2021*, https://owasp.org/Top10/
-2. OWASP Foundation, *ASVS v4.0*, https://owasp.org/www-project-application-security-verification-standard/
-3. NIST, *SP 800-63B Digital Identity Guidelines*, https://pages.nist.gov/800-63-3/sp800-63b.html
-4. 6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK), https://www.mevzuat.gov.tr/
-5. OpenStreetMap Contributors (kampüs krokisi ilk taslak referansı), https://www.openstreetmap.org/copyright
-6. Cloudflare Pages Functions & D1 Dokümantasyonu, https://developers.cloudflare.com/pages/
-7. Node.js Test Runner (`node:test`) & `node:sqlite`, https://nodejs.org/api/test.html
-8. Lizard Cyclomatic Complexity Analyzer, https://github.com/terryyin/lizard
-9. **Kullanılan AI Araçları (DIR):** Anthropic Claude (Claude Code – Opus / Sonnet), OpenAI GPT (Codex CLI – görsel üretimi), Google Antigravity (Gemini).
+1. OWASP Foundation, *OWASP Top 10:2021 – Web Application Security Risks*, https://owasp.org/Top10/
+2. OWASP Foundation, *Application Security Verification Standard (ASVS) v4.0*, https://owasp.org/www-project-application-security-verification-standard/
+3. NIST, *SP 800-63B – Digital Identity Guidelines*, https://pages.nist.gov/800-63-3/sp800-63b.html
+4. Türkiye Cumhuriyeti, *6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)*, https://www.mevzuat.gov.tr/
+5. W3C, *Web Content Accessibility Guidelines (WCAG) 2.1*, https://www.w3.org/TR/WCAG21/
+6. OpenStreetMap Contributors (kampüs krokisi ilk taslak referansı), https://www.openstreetmap.org/copyright
+7. Cloudflare Pages Functions & D1 Documentation, https://developers.cloudflare.com/pages/
+8. Node.js Test Runner (`node:test`) & `node:sqlite`, https://nodejs.org/api/test.html
+9. Playwright Test Framework, https://playwright.dev/
+10. Lizard Cyclomatic Complexity Analyzer (v1.26.1), https://github.com/terryyin/lizard
+11. **Kullanılan AI Araçları (DIR):** Anthropic Claude Code (Opus, Sonnet 5 / 5.5), OpenAI GPT / Codex CLI (demo ürün görselleri), Google Antigravity / agy CLI (Gemini 4 Neon, Carbon, Hydrogen).
 
 ---
 
 ## 9. Ekler (Appendices)
 
-- **GitHub Deposu:** https://github.com/EfeHasNoLuck/sqsgroup5
-- **Canlı Demo:** https://sqsgroup5.pages.dev
-- **Öğretim Üyesi Erişimi:** `[DOĞRULANACAK: ders hocasının repo erişimi / public durumu]`
-- **Çalıştırma ve Test Komutları:**
-  ```bash
-  npm run dev                          # yerel statik demo (http://localhost:5173)
-  npm install && npm run db:migrate && npm run db:seed
-  npm run dev:api                      # sunucu modu + yerel D1 (http://localhost:8788)
-  npm test                             # birim + API testleri
-  npm run test:coverage                # satır/dal kapsamı
-  pip install lizard && npm run quality # kapsam + McCabe -> docs/test/OLCUM.md
-  ```
+- **GitHub Deposu:** https://github.com/EfeHasNoLuck/sqsgroup5 *(Teslim öncesi ders hocasının erişimi / public durumu Efe tarafından doğrulanacaktır.)*
+- **Canlı Demo (Cloudflare Pages + D1):** https://sqsgroup5.pages.dev
 - **Demo Hesapları (şifre `demo1234`):** `ayse.yilmaz@istun.edu.tr` (Alıcı), `deniz.aydin@istun.edu.tr` (Satıcı), `moderator@istun.edu.tr` (Moderatör).
-- **Son Teslim Kontrol Listesi (`#9`):**
-  - [ ] Tüm üye DIR ve rapor parçaları birleştirildi (`efe`, `bera`, `huseyin`, `hamza`)
-  - [ ] Son `npm run quality` ve canlı `deploy.md` sonuçları işlendi
-  - [ ] Toplam sayfa sayısı ≤ 20 sayfa doğrulandı ve tek PDF/DOCX olarak dışa aktarıldı
+- **Kurulum, Çalıştırma ve Test Komutları (Gereksinim: Node.js ≥ 22.13, Python + `lizard`):**
+  ```bash
+  npm run dev                                   # Yerel statik demo (http://localhost:5173)
+  npm install && npm run db:migrate && npm run db:seed
+  npm run dev:api                               # Yerel sunucu + D1 (http://localhost:8788)
+  npm test                                      # 100 birim + API testi
+  npm run test:coverage                         # Satır ve dal kapsamı raporu
+  npm run test:ui                               # 5 Playwright arayüz duman testi
+  pip install lizard && npm run quality         # Kapsam + McCabe -> docs/test/OLCUM.md
+  node scripts/smoke-live.mjs                   # Canlı site API duman testi (20 kontrol)
+  ```
+- **Rapor Ek Belgeleri (Depoda):** `docs/ARCHITECTURE.md`, `docs/SUNUCU.md`, `docs/phase2/*`, `docs/test/*`, `docs/dir/*`, `docs/rapor/*`, `docs/AI-KULLANIMI.md`, `docs/ai-kullanimi/*`.
