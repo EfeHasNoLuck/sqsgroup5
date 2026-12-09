@@ -197,7 +197,7 @@ export function listingView({ params, user }) {
       root.querySelector('[data-sold]')?.addEventListener('click', () => markSoldFlow(listing));
       root.querySelector('[data-delete]')?.addEventListener('click', async () => {
         const yes = await confirmDialog({ title: 'İlanı sil', text: 'İlan yayından kalkacak ve açık teklifler kapanacak. Bu işlem geri alınamaz.', confirmLabel: 'Sil', danger: true });
-        if (yes && showResult(svc.deleteListing(listing.id), 'İlan silindi.')) location.hash = '#/hesabim';
+        if (yes && showResult(await svc.deleteListing(listing.id), 'İlan silindi.')) location.hash = '#/hesabim';
       });
       root.querySelector('[data-report-listing]')?.addEventListener('click', () =>
         openReportModal({ type: 'listing', id: listing.id, ownerId: listing.sellerId }, `"${listing.title}"`));

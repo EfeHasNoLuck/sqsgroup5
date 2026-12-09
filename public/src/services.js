@@ -3,10 +3,12 @@
 // { ok: false, error } döndürür; hata yönetimi her yerde aynıdır.
 
 import * as store from './core/store.js';
+import * as api from './core/api.js';
 import { LIMITS } from './domain/config.js';
 import {
   normalizeEmail, validateRegistration, createVerificationCode, checkVerificationCode,
   isLocked, recordFailedLogin, recordSuccessfulLogin, hashPassword, randomSalt,
+  LOGIN_FAILED, ACCOUNT_BANNED, NO_PENDING, EMAIL_TAKEN, VERIFY_MESSAGES, lockedMessage,
 } from './domain/auth.js';
 import { validateListing, canModifyListing, filterListings, LISTING_STATUS } from './domain/listings.js';
 import {
@@ -129,10 +131,11 @@ export function closedReports() {
 /* ---------- UC1: kayıt ve giriş ---------- */
 
 export async function startRegistration({ name, email, password }) {
+  if (store.isServer()) return store.remote(api.call('auth', 'register', { name, email, password }));
   const check = validateRegistration({ name, email, password });
   if (!check.valid) return { ok: false, errors: check.errors };
   const e = normalizeEmail(email);
-  if (S().users.some((u) => u.email === e)) return { ok: false, errors: { email: 'Bu e-posta ile zaten bir hesap var.' } };
+  if (S().users.some((u) => u.email === e)) return { ok: false, errors: { email: EMAIL_TAKEN } };
 
   const salt = randomSalt();
   const passwordHash = await hashPassword(password, salt);
@@ -144,25 +147,21 @@ export async function startRegistration({ name, email, password }) {
   return ok({ email: e, demoCode: verification.code });
 }
 
-export function resendCode(email) {
+export async function resendCode(email) {
+  if (store.isServer()) return store.remote(api.call('auth', 'resend-code', { email }));
   const e = normalizeEmail(email);
   const pending = S().pending[e];
-  if (!pending) return fail('Kayıt bulunamadı, baştan başla.');
+  if (!pending) return fail(NO_PENDING);
   const verification = createVerificationCode(now());
   store.update((s) => { s.pending[e].verification = verification; });
   return ok({ demoCode: verification.code });
 }
 
-const VERIFY_MESSAGES = {
-  expired: 'Kodun süresi doldu. Yeni kod iste.',
-  wrong: 'Kod hatalı, tekrar dene.',
-  'too-many': 'Çok fazla hatalı deneme. Yeni kod iste.',
-};
-
-export function confirmRegistration(email, code) {
+export async function confirmRegistration(email, code) {
+  if (store.isServer()) return store.remote(api.call('auth', 'verify', { email, code }));
   const e = normalizeEmail(email);
   const pending = S().pending[e];
-  if (!pending) return fail('Kayıt bulunamadı, baştan başla.');
+  if (!pending) return fail(NO_PENDING);
   const result = checkVerificationCode(pending.verification, code, now());
   if (!result.ok) {
     store.update((s) => { if (s.pending[e]) s.pending[e].verification = result.record; });
@@ -182,23 +181,21 @@ export function confirmRegistration(email, code) {
   return ok({ user });
 }
 
+// Sunucudaki login ile aynı sıra ve aynı mesajlar (functions/api/auth.js).
 export async function login(email, password) {
+  if (store.isServer()) return store.remote(api.call('auth', 'login', { email, password }));
   const e = normalizeEmail(email);
   const user = S().users.find((u) => u.email === e);
-  // Hesabın varlığını sızdırmamak için aynı mesaj.
-  if (!user) return fail('E-posta ya da şifre hatalı.');
-  if (user.status === 'banned') return fail('Bu hesap moderasyon kararıyla askıya alındı.');
-  if (isLocked(user, now())) {
-    const minutes = Math.ceil((user.lockedUntil - now()) / 60000);
-    return fail(`Çok fazla hatalı deneme. Hesap ${minutes} dakika sonra tekrar açılacak.`);
-  }
+  // B1: hesap yoksa da şifre yanlışsa da aynı mesaj; kalan deneme sayısı söylenmez.
+  if (!user) return fail(LOGIN_FAILED);
+  if (isLocked(user, now())) return fail(lockedMessage(user, now()));
   const hash = await hashPassword(String(password ?? ''), user.salt);
   if (hash !== user.passwordHash) {
     const updated = recordFailedLogin(user, now());
     store.update((s) => replaceById(s.users, updated));
-    if (isLocked(updated, now())) return fail(`${LIMITS.maxFailedLogins} hatalı deneme: hesap ${LIMITS.lockDurationMs / 60000} dakika kilitlendi.`);
-    return fail(`E-posta ya da şifre hatalı. Kalan deneme: ${LIMITS.maxFailedLogins - updated.failedLogins}`);
+    return fail(isLocked(updated, now()) ? lockedMessage(updated, now()) : LOGIN_FAILED);
   }
+  if (user.status === 'banned') return fail(ACCOUNT_BANNED);
   store.update((s) => {
     replaceById(s.users, recordSuccessfulLogin(user));
     s.session.userId = user.id;
@@ -206,14 +203,16 @@ export async function login(email, password) {
   return ok({ user });
 }
 
-export function demoLogin(userId) {
+export async function demoLogin(userId) {
+  if (store.isServer()) return store.remote(api.call('auth', 'demo-login', { userId }));
   const user = getUser(userId);
   if (!user || user.status !== 'active') return fail('Demo hesabı kullanılamıyor.');
   store.update((s) => { s.session.userId = userId; });
   return ok({ user });
 }
 
-export function logout() {
+export async function logout() {
+  if (store.isServer()) return store.remote(api.call('auth', 'logout'));
   store.update((s) => { s.session.userId = null; });
   return ok();
 }
@@ -230,11 +229,12 @@ const getListingIn = (s, id) => s.listings.find((l) => l.id === id);
 
 /* ---------- UC2: ilan ---------- */
 
-export function createListing(input) {
+export async function createListing(input) {
   const me = currentUser();
   if (!me) return fail('İlan vermek için giriş yap.');
   const check = validateListing(input, { requirePhoto: true });
   if (!check.valid) return { ok: false, errors: check.errors };
+  if (store.isServer()) return store.remote(api.call('listings', 'create', input));
   const listing = {
     id: store.nextId('l'), sellerId: me.id, ...check.value, images: [input.photo.dataUrl],
     status: LISTING_STATUS.ACTIVE, createdAt: now(), updatedAt: now(),
@@ -247,12 +247,13 @@ export function createListing(input) {
   return ok({ listing });
 }
 
-export function updateListing(id, input) {
+export async function updateListing(id, input) {
   const me = currentUser();
   const listing = getListing(id);
   if (!canModifyListing(listing, me)) return fail('Bu ilanı düzenleme yetkin yok.');
   const check = validateListing(input, { requirePhoto: false });
   if (!check.valid) return { ok: false, errors: check.errors };
+  if (store.isServer()) return store.remote(api.call('listings', 'update', { id, ...input }));
   const oldPrice = listing.price;
   store.update((s) => {
     const l = getListingIn(s, id);
@@ -265,10 +266,11 @@ export function updateListing(id, input) {
   return ok();
 }
 
-export function deleteListing(id) {
+export async function deleteListing(id) {
   const me = currentUser();
   const listing = getListing(id);
   if (!canModifyListing(listing, me)) return fail('Bu ilanı silme yetkin yok.');
+  if (store.isServer()) return store.remote(api.call('listings', 'remove', { id }));
   store.update((s) => {
     getListingIn(s, id).status = LISTING_STATUS.DELETED;
     closeOpenOffers(s, id, 'İlan satıcı tarafından kaldırıldı');
@@ -292,6 +294,7 @@ function closeOpenOffers(s, listingId, reason, exceptOfferId = null) {
 /* ---------- UC4: teklifler ---------- */
 
 export function sweepExpiredOffers() {
+  if (store.isServer()) return; // sunucu modunda süre dolumu sunucuda (UC4)
   const t = now();
   const expiring = S().offers.filter((o) => isOpen(o) && t >= o.expiresAt);
   if (!expiring.length) return;
@@ -433,6 +436,7 @@ export function rate(offerId, score) {
 export function report(target, reason, note) {
   const me = currentUser();
   if (!me) return fail('Raporlamak için giriş yap.');
+  if (store.isServer()) return store.remote(api.call('reports', 'create', { target: { type: target.type, id: target.id }, reason, note }));
   const error = validateReport({ reporterId: me.id, target, reason, note, existingReports: S().reports, now: now() });
   if (error) return fail(error);
   store.update((s) => {
@@ -503,4 +507,8 @@ export function markNotificationsRead() {
   store.update((s) => s.notifications.forEach((n) => { if (n.userId === me.id) n.read = true; }));
 }
 
-export const resetDemo = () => store.resetState();
+export function resetDemo() {
+  if (store.isServer()) return fail('Sunucu modunda demo verileri buradan sıfırlanamaz (npm run db:seed).');
+  store.resetState();
+  return ok();
+}

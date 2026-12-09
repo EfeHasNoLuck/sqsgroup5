@@ -18,11 +18,19 @@ ve kampüs içindeki güvenli bir buluşma noktasını seçer; alışveriş yüz
 
 ## Nasıl çalıştırılır
 
-Gereksinim: Node.js 20 veya üstü. Ek paket kurulumu gerekmez.
+Gereksinim: Node.js 22.13 veya üstü.
 
 ```bash
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173 (sunucusuz yerel demo, kurulum gerekmez)
 ```
+
+Sunucu modu (Cloudflare Pages Functions + D1), ilk sefer `npm install && npm run db:migrate && npm run db:seed`:
+
+```bash
+npm run dev:api    # http://localhost:8788
+```
+
+Uç nokta yazma ve istemciye bağlama: [docs/SUNUCU.md](docs/SUNUCU.md).
 
 Demo hesapları (şifre `demo1234`), giriş ekranında tek tıkla da açılır:
 

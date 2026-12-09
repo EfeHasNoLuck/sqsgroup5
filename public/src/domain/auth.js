@@ -101,3 +101,28 @@ function secureRandomInt(min, max) {
   crypto.getRandomValues(buf);
   return min + (buf[0] % range);
 }
+
+/* ---------- mesajlar ve yönlendirme (sunucu ve yerel mod aynı metni kullanır) ---------- */
+
+// B1: hesap yoksa da şifre yanlışsa da aynı mesaj (hesabın varlığı sızmaz).
+export const LOGIN_FAILED = 'E-posta ya da şifre hatalı.';
+export const ACCOUNT_BANNED = 'Bu hesap moderasyon kararıyla askıya alındı.';
+export const NO_PENDING = 'Kayıt bulunamadı, baştan başla.';
+export const EMAIL_TAKEN = 'Bu e-posta ile zaten bir hesap var.';
+
+export const VERIFY_MESSAGES = {
+  expired: 'Kodun süresi doldu. Yeni kod iste.',
+  wrong: 'Kod hatalı, tekrar dene.',
+  'too-many': 'Çok fazla hatalı deneme. Yeni kod iste.',
+};
+
+export function lockedMessage(account, now) {
+  const minutes = Math.ceil((account.lockedUntil - now) / 60000);
+  return `Çok fazla hatalı deneme. Hesap ${minutes} dakika sonra tekrar açılacak.`;
+}
+
+// Girişten sonra yalnızca uygulama içi yola dönülür ("/ilan/l3"); "//site.com", "http:..." reddedilir.
+export function safeNextPath(next, fallback = '/hesabim') {
+  const path = String(next ?? '');
+  return /^\/(?!\/)[a-z0-9\-/]*$/i.test(path) ? path : fallback;
+}

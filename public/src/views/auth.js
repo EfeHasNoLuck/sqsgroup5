@@ -5,6 +5,7 @@
 
 import { html, icons } from '../core/dom.js';
 import { UNIVERSITY } from '../domain/config.js';
+import { safeNextPath } from '../domain/auth.js';
 import * as svc from '../services.js';
 import { navigate, refresh } from '../core/router.js';
 import { fieldError, alertBox, avatar, toast } from './ui.js';
@@ -60,7 +61,7 @@ function verifyForm() {
 export function authView({ query, user }) {
   const mode = pending ? 'verify' : query.get('mod') === 'kayit' ? 'register' : 'login';
   const next = query.get('next');
-  const safeNext = next && /^\/[a-z0-9\-/]*$/i.test(next) ? next : '/hesabim'; // açık yönlendirmeyi engelle
+  const safeNext = safeNextPath(next); // açık yönlendirmeyi engelle
   const nextQs = next ? `next=${encodeURIComponent(safeNext)}` : '';
 
   const titles = { login: 'Giriş yap', register: 'Hesap oluştur', verify: 'E-postanı doğrula' };
@@ -102,8 +103,8 @@ export function authView({ query, user }) {
       };
 
       root.querySelectorAll('[data-mode]').forEach((a) => a.addEventListener('click', () => { ui = {}; }));
-      root.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => {
-        const result = svc.demoLogin(b.dataset.demo);
+      root.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', async () => {
+        const result = await svc.demoLogin(b.dataset.demo);
         if (result.ok) done(result.user);
       }));
 
@@ -124,7 +125,7 @@ export function authView({ query, user }) {
             ui = {};
           } else ui = { regErrors: result.errors, regValues: values };
         } else if (f.matches('[data-verify]')) {
-          const result = svc.confirmRegistration(pending.email, f.code.value);
+          const result = await svc.confirmRegistration(pending.email, f.code.value);
           if (result.ok) { pending = null; return done(result.user); }
           ui = { verifyError: result.error };
         }
@@ -132,10 +133,11 @@ export function authView({ query, user }) {
         document.querySelector('[data-form] .has-error input, #l-pass, #v-code')?.focus();
       });
 
-      root.querySelector('[data-form]').addEventListener('click', (e) => {
+      root.querySelector('[data-form]').addEventListener('click', async (e) => {
         if (e.target.closest('[data-resend]')) {
-          const result = svc.resendCode(pending.email);
+          const result = await svc.resendCode(pending.email);
           if (result.ok) { pending.demoCode = result.demoCode; ui = {}; refresh(); toast('Yeni kod gönderildi.'); }
+          else { ui = { verifyError: result.error }; refresh(); }
         }
         if (e.target.closest('[data-restart]')) { pending = null; ui = {}; navigate('/giris?mod=kayit'); }
       });

@@ -6,11 +6,17 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
+    "dev:api": "wrangler pages dev --port 8788",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:seed": "node scripts/seed-d1.mjs",
     "test": "node --test \"tests/*.test.js\"",
     "test:coverage": "node --test --experimental-test-coverage \"tests/*.test.js\"",
     "quality": "node scripts/quality.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
   }
 }
