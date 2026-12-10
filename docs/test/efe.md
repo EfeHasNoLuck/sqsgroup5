@@ -138,7 +138,7 @@ Canlı sitede (https://sqsgroup5.pages.dev, sunucu modu) takımdan olmayan 1 kat
 1. **Katılımcı:** Takım dışı, A. (adı gizlendi).
 2. **Görev ve ortam:** Siteye kayıt olup giriş yapmak (UC1) ve bir ilanı bildirmek (UC6); ayrıca kendi isteğiyle telefondan fotoğraf çekip ilan açtı (UC2). Cihaz: iPhone 15, mobil tarayıcı.
 3. **Takıldığı yer:** Yok. Kayıt formu, doğrulama kodu, giriş ve bildirme penceresinde duraksamadı, soru sormadı.
-4. **Süre ve sonuç:** Kayıt çok kısa sürede tamamlandı; fotoğraflı ilanı ve ilan bildirmeyi de kolayca, sorunsuz tamamladı. Akışı "akıcı" buldu.
+4. **Süre ve sonuç:** Tüm görevleri (kayıt, giriş, ilan bildirme ve fotoğraflı ilan açma) kısa sürede, kolayca ve sorunsuz tamamladı. Akışı "akıcı" buldu.
 5. **İyileştirme / not:** Katılımcı bir sorun ya da öneri belirtmedi; UC1 ve UC6 görevleri ilk denemede tamamlandı.
 
 ## 5. Bulunan hatalar
