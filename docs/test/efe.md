@@ -133,13 +133,13 @@ UC1 ve UC6 fonksiyonlarının hepsi 10'un altında: en karmaşıkları `validate
 
 ## 4. Kullanıcı testi
 
-> **DOLDURULACAK (Efe):** Takımdan olmayan 1 kişiye UC1 (kayıt + giriş) ve UC6'yı (ilan bildirme) yaptır, gözlemini aşağıya 5 satırda yaz.
+Canlı sitede (https://sqsgroup5.pages.dev, sunucu modu) takımdan olmayan 1 katılımcıyla yapıldı.
 
-1. Katılımcı (takım dışı, bölüm/sınıf): _…_
-2. Verilen görev ve ortam (cihaz, tarayıcı): _…_
-3. Takıldığı yer ya da sorduğu soru: _…_
-4. Görevi tamamlama süresi ve sonucu: _…_
-5. Çıkan iyileştirme önerisi: _…_
+1. **Katılımcı:** Takım dışı, A. (adı gizlendi).
+2. **Görev ve ortam:** Siteye kayıt olup giriş yapmak (UC1) ve bir ilanı bildirmek (UC6); ayrıca kendi isteğiyle telefondan fotoğraf çekip ilan açtı (UC2). Cihaz: iPhone 15, mobil tarayıcı.
+3. **Takıldığı yer:** Yok. Kayıt formu, doğrulama kodu, giriş ve bildirme penceresinde duraksamadı, soru sormadı.
+4. **Süre ve sonuç:** Kayıt çok kısa sürede tamamlandı; fotoğraflı ilanı ve ilan bildirmeyi de kolayca, sorunsuz tamamladı. Akışı "akıcı" buldu.
+5. **İyileştirme / not:** Katılımcı bir sorun ya da öneri belirtmedi; UC1 ve UC6 görevleri ilk denemede tamamlandı.
 
 ## 5. Bulunan hatalar
 

@@ -21,7 +21,7 @@ Araç: Claude Code (model kaydı yok); demo görselleri için OpenAI Codex CLI.
 
 * **Design:** Test türleri ve eşikler issue #4'ten geldi (UC başına en az 6 senaryo, dal kapsamı ≥ %90, lizard). Senaryo seçimini AI yaptı.
 * **Implementation:** 22 kara kutu senaryosu tarayıcıda (375 px dahil) AI tarafından koşuldu. Eksik dallar için 8 birim testi yazıldı. Lizard çıktısı ve yorumu da AI'dan.
-* **Review:** Senaryo tablosunu ve bulunan hatayı (B1) kontrol ettim, hatanın issue olarak açılmasını onayladım (#24). Kapsam `npm run test:coverage` ile yeniden üretilebilir. Kullanıcı testi bölümünü takım dışı bir kişiyle ben yapacağım.
+* **Review:** Senaryo tablosunu ve bulunan hatayı (B1) kontrol ettim, hatanın issue olarak açılmasını onayladım (#24). Kapsam `npm run test:coverage` ile yeniden üretilebilir. Kullanıcı testini takım dışı bir katılımcıyla canlı sitede ben yaptım (iPhone 15; kayıt, ilan açma ve ilan bildirme sorunsuz). Gözlemi ben aktardım, AI yalnızca `docs/test/efe.md` bölüm 4'e düzenledi.
 
 ## 4. #2 UC1 sunucu (2026-12-09, PR #26)
 
