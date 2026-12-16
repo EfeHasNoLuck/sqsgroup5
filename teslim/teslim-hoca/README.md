@@ -1,6 +1,6 @@
 # Kampüs Pazarı – Final Submission (SWE401, Group 5)
 
-**Team:** Ahmed Hamza Kerman · Ahmet Efe Saygılı · Bera Çevik · Hüseyin Can Çaltı
+**Team:** Ahmed Hamza Kerman (230610008) · Ahmet Efe Saygılı (220610009) · Bera Çevik (230610022) · Hüseyin Can Çaltı (220610030)
 
 | File | What it is |
 |---|---|
