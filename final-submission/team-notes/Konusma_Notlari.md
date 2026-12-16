@@ -6,21 +6,21 @@ Sunum PDF'indeki her slaytın konuşmacı notu. Hocaya gitmez.
 
 | # | Slayt | Kim anlatacak |
 |---|---|---|
-| 1 | Kapak | [ekip karar versin] |
-| 2 | Problem | [ekip karar versin] |
-| 3 | Nasıl çalışır | [ekip karar versin] |
-| 4 | Canlı demo | [ekip karar versin] |
-| 5 | Mimari | [ekip karar versin] |
-| 6 | Sayılar | [ekip karar versin] |
-| 7 | Test seviyeleri | [ekip karar versin] |
-| 8 | Bulunan hatalar | [ekip karar versin] |
-| 9 | AI kullanımı | [ekip karar versin] |
+| 1 | Kapak | Hamza |
+| 2 | Problem | Hamza |
+| 3 | Nasıl çalışır | Bera |
+| 4 | Canlı demo | Efe + Hamza |
+| 5 | Mimari | Efe |
+| 6 | Sayılar | Hüseyin |
+| 7 | Test seviyeleri | Hüseyin |
+| 8 | Bulunan hatalar | Efe (#24), Hüseyin (#34/#42), Bera (#35) |
+| 9 | AI kullanımı | Efe |
 | 10 | Hamza – lessons learned | Hamza |
 | 11 | Efe – lessons learned | Efe |
 | 12 | Bera – lessons learned | Bera |
 | 13 | Hüseyin – lessons learned | Hüseyin |
-| 14 | Sırada ne var | [ekip karar versin] |
-| 15 | Teşekkürler | [ekip karar versin] |
+| 14 | Sırada ne var | Bera |
+| 15 | Teşekkürler | Hamza |
 
 ## 1. Kapak
 

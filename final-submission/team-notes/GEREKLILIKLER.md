@@ -28,6 +28,17 @@ Blackboard'a yüklenecek: `../SWE401_Group5_Kampus_Pazari.zip` (sunum, rapor, im
 
 ## 3. Kim hangi slaytı anlatıyor, kaç saniye
 
+### Kişi kişi (kısa hali)
+
+- **Hamza:** 1 Kapak, 2 Problem, demoda Efe'ye yardım, 10 kendi lessons, 15 Teşekkürler
+- **Bera:** 3 Nasıl çalışır, 8'de kendi hatası (footer #35), 12 kendi lessons, 14 Sırada ne var
+- **Efe:** 4 Canlı demo (4 dk), 5 Mimari, 8'de kendi hatası (login #24), 9 AI kullanımı, 11 kendi lessons
+- **Hüseyin:** 6 Sayılar, 7 Test seviyeleri, 8'de kendi hatası (mobil #34/#42), 13 kendi lessons
+
+Lessons learned kişi başı ~50 sn. Toplam 10 dk'yı geçme.
+
+### Slayt slayt
+
 Hedef **10:00** (demo + lessons). Soru-cevap için ayrıca 1 dk.
 
 | # | Slayt | Konuşan | Süre |
