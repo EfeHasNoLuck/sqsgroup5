@@ -1,4 +1,4 @@
-# Teslim – ekip klasörü
+# Ekip notları (team-notes)
 
 Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
 
@@ -8,7 +8,7 @@ Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
 | `Kampus_Pazari_Final_Report.pdf` | Rapor (hocaya giden ile aynı) |
 | `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` / `.docx` | DIR beyanı; docx imza ve düzenleme için |
 | `Sunum_Konusma_Metni_Ornek.pdf` | Her slayt için resimli, öğrenci İngilizcesiyle örnek konuşma metni |
-| `Kampus_Pazari_Demo.mp4` | Sessiz ham video (2:24). Seslendirilmiş son hali: ../teslim-hoca/Kampus_Pazari_Demo_Video.mp4 |
+| `Kampus_Pazari_Demo.mp4` | Sessiz ham video (2:24). Seslendirilmiş son hali: ../submission/Kampus_Pazari_Demo_Video.mp4 |
 | `Video_Seslendirme.pdf` | Videonun seslendirme metni: kim, hangi saniye, ne söyleyecek |
 | `Konusma_Notlari.md` | Her slaytın konuşmacı notu ve kim anlatacak |
 | `Demo_Senaryosu.md` | 5 dk demo akışı, hesaplar, yedek video |
@@ -17,4 +17,4 @@ Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
 | `eski-tek-sutun-rapor/` | Raporun eski tek sütunlu hali (docx + pdf) |
 | `gorseller/` | Rapordaki ekran görüntüleri ve mimari çizim |
 
-Hocaya sadece `../Kampus_Pazari_Teslim_Hoca.zip` gönderilir.
+Hocaya sadece `../SWE401_Group5_Kampus_Pazari.zip` gönderilir.
