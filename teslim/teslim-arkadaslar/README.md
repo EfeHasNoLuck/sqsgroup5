@@ -7,6 +7,7 @@ Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
 | `Kampus_Pazari_Presentation.pdf` | Sunum (hocaya giden ile aynı) |
 | `Kampus_Pazari_Final_Report.pdf` | Rapor (hocaya giden ile aynı) |
 | `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` / `.docx` | DIR beyanı; docx imza ve düzenleme için |
+| `Sunum_Konusma_Metni_Ornek.pdf` | Her slayt için resimli, öğrenci İngilizcesiyle örnek konuşma metni |
 | `Konusma_Notlari.md` | Her slaytın konuşmacı notu ve kim anlatacak |
 | `Demo_Senaryosu.md` | 5 dk demo akışı, hesaplar, yedek video |
 | `YAPILACAKLAR.md` | Teslime kadar kalan işler |
