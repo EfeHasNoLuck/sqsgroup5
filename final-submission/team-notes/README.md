@@ -4,6 +4,8 @@ Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
 
 | Dosya / klasör | Ne |
 |---|---|
+| **`GEREKLILIKLER.md`** | **Önce bunu okuyun:** tarihler, sunum kuralları, kim ne kadar konuşuyor, rapor/DIR kuralları |
+| `ders-belgeleri/` | Blackboard'dan indirilen ders belgeleri (ödev, izlence, DIR rehberi, şablon) |
 | `Kampus_Pazari_Presentation.pdf` | Sunum (hocaya giden ile aynı) |
 | `Kampus_Pazari_Final_Report.pdf` | Rapor (hocaya giden ile aynı) |
 | `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` / `.docx` | DIR beyanı; docx imza ve düzenleme için |
