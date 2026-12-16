@@ -37,7 +37,7 @@ views/  (arayüz)  ──▶  services.js  ──▶  domain/  (saf iş kurallar
 * **Yetkilendirme:** Başkasının ilanını düzenleme/silme, kendi ilanına teklif, satıcı olmadan "satıldı" işaretleme ve moderatör olmadan karar verme hem domain hem servis katmanında engellenir.
 * **Dosya yükleme:** Yalnızca JPG/PNG/WEBP ve en fazla 5 MB. Görsel tarayıcıda yeniden çizilip JPEG'e dönüştürülür; bu, meta veriyi (EXIF/konum) de temizler.
 * **Açık yönlendirme:** Girişten sonraki `next` parametresi yalnızca uygulama içi yolları kabul eder.
-* **Fiziksel güvenlik:** Buluşmalar yalnızca Sütlüce Kampüsü'ndeki belirli noktalarda (A, B, C Blok çalışma odaları, Kafe ve A Bahçesi; ana giriş hariç) ve satıcının müsait olduğu saatlerde planlanabilir. Kapora/havale isteyen ilanlar için uyarı gösterilir ve raporlama akışı vardır.
+* **Fiziksel güvenlik:** Buluşmalar yalnızca Sütlüce Kampüsü'ndeki belirli noktalarda (A ve B Blok çalışma odaları, C Blok'taki kütüphane, Kafe ve A Bahçesi; ana giriş hariç) ve satıcının müsait olduğu saatlerde planlanabilir. Kapora/havale isteyen ilanlar için uyarı gösterilir ve raporlama akışı vardır.
 
 ## 4. Kalite kapıları
 

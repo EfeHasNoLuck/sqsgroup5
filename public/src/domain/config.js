@@ -53,7 +53,7 @@ export const LIMITS = {
 export const MEETING_POINTS = [
   { id: 'a-calisma', name: 'A Blok Çalışma Odası', hint: 'A Blok içinde, ortak çalışma alanı' },
   { id: 'b-calisma', name: 'B Blok Çalışma Odası', hint: 'B Blok içinde, ortak çalışma alanı' },
-  { id: 'c-calisma', name: 'C Blok Çalışma Odası', hint: 'C Blok içinde, ortak çalışma alanı' },
+  { id: 'c-calisma', name: 'Kütüphane', hint: 'C Blok içinde, sessiz çalışma alanı' },
   { id: 'kafe', name: 'Kafe', hint: 'A ve B Blok arası, tenteli oturma alanı' },
   { id: 'a-bahce', name: 'A Bahçesi', hint: 'A Blok önü, çimenlik ve banklar' },
 ];

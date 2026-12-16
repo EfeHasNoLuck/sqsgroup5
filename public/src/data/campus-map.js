@@ -16,6 +16,7 @@ export default {
     { "id": "a", "label": "A Blok", "d": "M228 172 L416 172 L416 240 L228 240 Z", "fill": "#1f1f22", "stroke": "#48484a", "dx": 0, "dy": 0, "tag": {"text": "A BLOK", "x": 242, "y": 186}, "building": {"height": 34, "floors": 5} }
   ],
   "pins": [
+    { "id": "c-calisma", "x": 66, "y": 80, "label": "Kütüphane", "lx": 11, "ly": 4, "anchor": "start", "attach": "c" },
     { "id": "b-calisma", "x": 345, "y": 66, "label": "Çalışma odası", "lx": 0, "ly": 16, "anchor": "middle", "attach": "b" },
     { "id": "kafe", "x": 322, "y": 152, "label": "Kafe", "lx": 0, "ly": -12, "anchor": "middle", "attach": "kafe" },
     { "id": "a-calisma", "x": 335, "y": 182, "label": "Çalışma odası", "lx": 0, "ly": 17, "anchor": "middle", "attach": "a" },

@@ -75,7 +75,7 @@ export function homeView({ user }) {
             <div>
               <p class="eyebrow">Buluşma noktaları</p>
               <h2 class="title-xl">Kargo yok.<br>Kampüs var.</h2>
-              <p class="subhead">Buluşmalar Sütlüce Kampüsü'ndeki çalışma odalarında, kafede ya da A Bahçesi'nde, satıcının müsait olduğu saatlerde yapılır. Kampüs dışında buluşma yok.</p>
+              <p class="subhead">Buluşmalar Sütlüce Kampüsü'ndeki çalışma odalarında, kütüphanede, kafede ya da A Bahçesi'nde, satıcının müsait olduğu saatlerde yapılır. Kampüs dışında buluşma yok.</p>
               <ul class="legend">
                 <li><span class="legend__pin"></span>Buluşma noktası</li>
                 <li><span class="legend__gate"></span>Giriş (buluşma noktası değil)</li>
