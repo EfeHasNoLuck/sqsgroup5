@@ -1,0 +1,14 @@
+# Kampüs Pazarı – Final Submission (SWE401, Group 5)
+
+**Team:** Ahmed Hamza Kerman · Ahmet Efe Saygılı · Bera Çevik · Hüseyin Can Çaltı
+
+| File | What it is |
+|---|---|
+| `Kampus_Pazari_Presentation.pdf` | Final presentation slides (15 slides) |
+| `Kampus_Pazari_Final_Report.pdf` | Final scientific report (two-column) |
+| `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` | AI use declaration with DIR scores (17 work packages) |
+
+**Live app:** https://sqsgroup5.pages.dev
+**Source code:** https://github.com/EfeHasNoLuck/sqsgroup5
+
+Demo accounts (password `demo1234`): `ayse.yilmaz@istun.edu.tr` (buyer), `deniz.aydin@istun.edu.tr` (seller), `moderator@istun.edu.tr` (moderator).
