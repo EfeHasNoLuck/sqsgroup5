@@ -1,6 +1,6 @@
 # Yapılacaklar (ekip)
 
-- [ ] **DIR beyanı:** "Supporting Learning" cevapları eklendi. 4 kişi son sayfayı imzalasın (`Kampus_Pazari_AI_Use_Declaration_DIR.docx`). Sonra PDF'i yeniden alıp `teslim-hoca/` içindekiyle değiştirin.
+- [x] **DIR beyanı:** Supporting Learning cevapları ve 4 kişinin imzası eklendi; imzalı PDF `teslim-hoca/` içinde.
 - [ ] **Demo provası:** `Demo_Senaryosu.md`'ye göre bir kez prova. Demo verisi her denemede değişir.
 - [ ] **E-posta:** sunum + video dersten **en az 30 dk önce** hocaya.
 - [ ] **Blackboard:** `Kampus_Pazari_Teslim_Hoca.zip` → **21 Aralık 23:59**'a kadar.
