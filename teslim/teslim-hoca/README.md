@@ -6,6 +6,7 @@
 |---|---|
 | `Kampus_Pazari_Presentation.pdf` | Final presentation slides (15 slides) |
 | `Kampus_Pazari_Final_Report.pdf` | Final scientific report (two-column) |
+| `Kampus_Pazari_Demo_Video.mp4` | Demo video with voice-over (2:24, 1080p) |
 | `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` | AI use declaration with DIR scores (17 work packages) |
 
 **Live app:** https://sqsgroup5.pages.dev
