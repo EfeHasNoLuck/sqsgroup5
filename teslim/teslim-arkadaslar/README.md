@@ -1,0 +1,17 @@
+# Teslim – ekip klasörü
+
+Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
+
+| Dosya / klasör | Ne |
+|---|---|
+| `Kampus_Pazari_Presentation.pdf` | Sunum (hocaya giden ile aynı) |
+| `Kampus_Pazari_Final_Report.pdf` | Rapor (hocaya giden ile aynı) |
+| `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` / `.docx` | DIR beyanı; docx imza ve düzenleme için |
+| `Konusma_Notlari.md` | Her slaytın konuşmacı notu ve kim anlatacak |
+| `Demo_Senaryosu.md` | 5 dk demo akışı, hesaplar, yedek video |
+| `YAPILACAKLAR.md` | Teslime kadar kalan işler |
+| `rapor-kaynak/` | Raporun LaTeX kaynağı (Tectonic ile derlenir) |
+| `eski-tek-sutun-rapor/` | Raporun eski tek sütunlu hali (docx + pdf) |
+| `gorseller/` | Rapordaki ekran görüntüleri ve mimari çizim |
+
+Hocaya sadece `../Kampus_Pazari_Teslim_Hoca.zip` gönderilir.

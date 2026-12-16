@@ -1,0 +1,583 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=1.8cm,right=1.8cm,columnsep=0.65cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,booktabs,tabularx,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[font=footnotesize,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{SWE401 Software Quality Standards -- Group 5}}
+\fancyhead[R]{\footnotesize\textit{Kampüs Pazarı: Final Project Report}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\begin{document}
+\twocolumn[
+\begin{center}
+{\LARGE\bfseries Kampüs Pazarı: A Second-Hand Marketplace for İSTÜN Students\par}
+\vspace{4pt}
+{\large Final Project Report\par}
+\vspace{8pt}
+{\normalsize\bfseries Ahmed Hamza Kerman, Ahmet Efe Saygılı, Bera Çevik, Hüseyin Can Çaltı\par}
+\vspace{3pt}
+{\small SWE401 Software Quality Standards, Group 5 \quad$\cdot$\quad İstanbul Health and Technology University (İSTÜN)\par}
+{\small Instructor: Asst.\ Prof.\ Dr.\ Selami Bağrıyanık \quad$\cdot$\quad 16 December 2026\par}
+{\small Repository: \url{https://github.com/EfeHasNoLuck/sqsgroup5} \quad$\cdot$\quad Live demo: \url{https://sqsgroup5.pages.dev}\par}
+\end{center}
+\vspace{6pt}
+\begin{minipage}{\textwidth}
+\small\noindent\textbf{\textit{Abstract}}---Kampüs Pazarı (Campus Marketplace) is a web application where İSTÜN students sell second-hand items to each other. The platform does not handle payment or shipping. When a seller accepts an offer, the buyer picks a time when the seller is available and one of five safe meeting points on Sütlüce Campus, and the exchange happens face to face. This report describes the five project phases of Group 5: team and scope, requirements and quality gates, architecture and code review, testing and deployment, and the final version. The final system uses plain JavaScript in the browser and Cloudflare Pages Functions with a D1 database on the server. All 100 automated tests pass, every measured module has at least 90\% line and branch coverage, 194 of 195 functions have a McCabe complexity of 10 or less, and all defects found in testing are closed.
+
+\vspace{4pt}\noindent\textbf{\textit{Keywords}}---software quality, quality gates, security by design, McCabe complexity, black-box testing, code review, Cloudflare D1, KVKK
+\end{minipage}
+\vspace{14pt}
+]
+\thispagestyle{plain}
+\section{Team Members and Contributions}
+Group 5 has four members. In Phase 1 every member received one main role, one quality responsibility and two of the eight use cases (UC). The rule was simple: each member owns the code, the tests and the documentation of their own use cases, and the role duties come on top of that. Table 1 summarises the final distribution of work and the main GitHub issues and pull requests (PRs) of each member.
+
+\begin{table*}[!t]
+\centering
+\caption{Team members, roles, use cases and main contributions}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.750\hsize}X>{\raggedright\arraybackslash\hsize=0.900\hsize}X>{\raggedright\arraybackslash\hsize=0.775\hsize}X>{\raggedright\arraybackslash\hsize=1.575\hsize}X}
+\toprule
+\textbf{Member} & \textbf{Role and quality responsibility} & \textbf{Use cases} & \textbf{Main issues and pull requests} \\
+\midrule
+\textbf{Ahmed Hamza Kerman} & Project Lead /\allowbreak{} Scrum Master; requirements and timeline & UC4 offers, campus meetup, UC5 sold + rating & \#6 (PR \#33), \#7 (PR \#39, bug \#34), \#8 Phase 2 documents (PR \#40), \#9 final report (PR \#41), \#10 (PR \#36), \#35 (PR \#49); merged the PRs of Hüseyin (\#27–\#29, \#31–\#32, \#38, \#43, \#45) and Bera (\#46–\#48) \\
+\textbf{Ahmet Efe Saygılı} & Backend Lead; security by design, server infrastructure & UC1 sign-up and login, UC6 reporting & \#1 infrastructure (PR \#23), \#2 UC1 (PR \#26, fix of \#24), \#3 UC6 (PR \#25), \#4 tests (PR \#22), \#5 DIR, PR \#44; Cloudflare D1 setup; reviewed and merged Hamza's PRs \#33, \#36, \#39–\#41, \#49 \\
+\textbf{Bera Çevik} & Frontend \& UX Lead; usability and UI tests & UC2 listings, UC3 search and filter & \#11–\#12 UC2/\allowbreak{}UC3 server checks, \#13 tests and McCabe refactoring (PR \#37, bug \#35), \#14 Playwright and accessibility (PR \#46), mobile overflow fix \#34/\allowbreak{}\#42 (PR \#47), \#16 DIR (PR \#48) \\
+\textbf{Hüseyin Can Çaltı} & QA Lead; test plan, quality tool, deployment & UC7 moderation, UC8 favorites and notifications & \#20 quality tool (PR \#27), \#17 UC7/\allowbreak{}UC8 server (PR \#28), \#18 tests (PR \#29), \#19 deployment and live smoke test (PR \#31, \#38), \#21 DIR (PR \#32), UX simulation (PR \#43, bug \#42), per-member AI logs (PR \#45) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Contribution summaries}
+\textbf{Ahmed Hamza Kerman} developed the offer state machine of UC4 (offers.js), the 48-hour offer expiry that is calculated on the server (state.js), the campus meetup with weekly availability and checks for overlapping slots and the main entrance (meetups.js), and the UC5 endpoints for marking an item as sold and for mutual rating (ratings.js), together with their client connection. Hamza ran 22 live black-box scenarios, which caught the 375 px overflow bug \#34, reached 100\% branch coverage in the offers, meetups and trust domain modules, and simplified transitionOffer (CCN 11 to 8) and validateRating (CCN 11 to 7). Hamza also prepared the Phase 2 documents (\#8), built and merged the final report skeleton (\#9) and fixed the footer bug \#35.
+
+\textbf{Ahmet Efe Saygılı} built the shared server infrastructure on Cloudflare Pages Functions and D1: the database migration (migrations/\allowbreak{}0001\_init.sql), the helpers \_lib/\allowbreak{}db.js and \_lib/\allowbreak{}auth.js, the /\allowbreak{}api/\allowbreak{}state endpoint, the client side core/\allowbreak{}api.js and store.js, the CI workflow and the server guide docs/\allowbreak{}SUNUCU.md. Efe also implemented UC1 authentication (PBKDF2-SHA256 password hashing, a 6-digit verification code, a lock after 5 failed logins stored in D1 and a safe redirect parameter) and UC6 reporting (the owner of the reported item is found on the server, at most 5 reports per day). Efe ran 22 black-box scenarios, found and fixed the account-existence leak (B1, \#24), raised the branch coverage of the auth and trust modules to 100\% and ran a user test on the live site with one participant from outside the team.
+
+\textbf{Bera Çevik} checked the server endpoints of UC2 (create, edit and delete listings with image upload) and UC3 (search and filtering that ignores Turkish special characters) in listings.js against six acceptance criteria. Bera ran 16 black-box scenarios, which revealed the footer bug \#35, reduced the McCabe complexity of domain/\allowbreak{}listings.js (validateListing 17 to 8, filterListings 16 to 4, matchesFilters 11 to 10) and raised the branch coverage of api/\allowbreak{}listings.js to 91.43\%. Bera also did the 375/\allowbreak{}768/\allowbreak{}1280 px and WCAG accessibility pass (docs/\allowbreak{}test/\allowbreak{}arayuz.md), wrote the five Playwright smoke tests (npm run test:ui) and fixed the mobile grid overflow \#34/\allowbreak{}\#42 with a single CSS change (minmax(0, 1fr)).
+
+\textbf{Hüseyin Can Çaltı}, as QA Lead, coordinated the task distribution and the PR flow. Hüseyin developed the UC7 moderation and UC8 favorites and notifications endpoints (moderation.js, favorites.js, notifications.js) with 100\% branch coverage and ran 32 black-box scenarios. Hüseyin also built the automatic quality measurement tool (scripts/\allowbreak{}quality.mjs), the live D1 deployment guide, the live API smoke test that passes 20 of 20 checks (scripts/\allowbreak{}smoke-live.mjs), the clearly labelled AI-persona UX simulation (docs/\allowbreak{}test/\allowbreak{}ux-simulasyon.md, which led to bug \#42) and the per-member AI log structure (docs/\allowbreak{}ai-kullanimi/\allowbreak{}) that removed merge conflicts.
+
+\subsection{Working rules}
+All changes were made on a branch and merged into main through a pull request. Every PR was checked by a member other than the author, using the checklist in .github/\allowbreak{}pull\_request\_template.md. The review ring was Hamza → Efe → Bera → Hüseyin → Hamza. GitHub Actions runs npm test on every PR, and a PR was merged with a merge commit only after the CI run was green. This rule was broken once: early UC2/\allowbreak{}UC3 server commits were pushed to main without a PR by mistake. The slip was recorded in the AI log and in the member's DIR file, and all later work went through branches and PRs.
+
+\section{Phase 1 Deliverables}
+\subsection{Topic, scope and users}
+The Phase 1 document (20 October 2026) introduced the project as a campus second-hand market: a web application where university students post item listings and make offers to each other, without any payment in the system. The trade happens face to face inside the university, and the system manages listings, offers and trust. The team chose this topic because it is small enough to finish, the three user roles make it easy to give each member their own use cases, and the offer state machine, authorization and file upload give enough material for testing and security analysis.
+
+\textbf{User roles.} Buyer, Seller and Moderator. A verified student can act as both buyer and seller; a moderator reviews reports.
+
+\textbf{In scope.} Sign-up and login with a university e-mail address; creating, editing and deleting listings with a photo; search and filtering; making, accepting, rejecting and countering offers; marking an item as sold and mutual rating; reporting a listing or a user and moderator review; favorites with a notification when the price drops.
+
+\textbf{Out of scope.} Payment and shipping (they would bring PCI compliance and move the focus away from quality), a mobile app and real-time chat. During Phase 3 the vague phrase "face-to-face trade" became a concrete feature: the campus meetup, where the buyer books a 30-minute slot at one of five safe points on Sütlüce Campus.
+
+\subsection{Technology stack, tools and the change of stack}
+In Phase 1 the team planned Python, Django and SQLite, because Django already offers login, authorization, an ORM and an admin panel. In Phase 3 the team saw that Django cannot run on Cloudflare Pages, which was the hosting platform the team wanted for automatic deployment. To show the user interface and the business rules, to get an automatic deployment on every push and to avoid server costs, the Phase 3 demo was built as a static site. A repository layer (core/\allowbreak{}store.js) was added so that a backend could be connected later without changing the upper layers. In Phase 4 this backend was added with Cloudflare Pages Functions and a D1 database instead of Django. The server functions import the same pure business rules as the browser, so the rules are written only once, and the site falls back to a local demo mode (browser localStorage) when the server is not reachable. Table 2 compares the plan and the final choice.
+
+\begin{table*}[!t]
+\centering
+\caption{Phase 1 plan compared with the final technology choices}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.600\hsize}X>{\raggedright\arraybackslash\hsize=0.800\hsize}X>{\raggedright\arraybackslash\hsize=1.100\hsize}X>{\raggedright\arraybackslash\hsize=1.500\hsize}X}
+\toprule
+\textbf{Area} & \textbf{Phase 1 plan} & \textbf{Final choice} & \textbf{Reason} \\
+\midrule
+Language /\allowbreak{} UI & Python, Django templates & Vanilla JavaScript (ES modules), no build step & No production dependencies and no build, so less supply-chain risk; every member can read the code directly \\
+Server and hosting & Django server (not fixed) & Cloudflare Pages + Pages Functions & Automatic deployment on every merge to main, zero cost \\
+Database & SQLite (PostgreSQL if needed) & Cloudflare D1 (SQLite based); localStorage in demo mode & Same SQL schema in tests and production \\
+Testing & pytest, coverage & node:test, node:sqlite, Node coverage; Playwright for UI & Built into Node, no extra packages; real schema in an in-memory database \\
+Complexity & radon & lizard 1.26.1 & The code base is JavaScript \\
+Process tools & GitHub, GitHub Projects & GitHub, GitHub Projects, GitHub Actions CI & Tests run on every PR \\
+AI tools & Claude & Claude Code, Google Antigravity, agy CLI, OpenAI Codex CLI & Every use logged (Section 6.4) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Methodology and timeline}
+The team used Scrum with two-week sprints. Because a project phase was due every two or three weeks, each phase matched roughly one sprint review, and sprint planning followed the phase deliverables. Tasks were tracked as GitHub issues on a GitHub Projects board. Table 3 shows the phase plan from the syllabus.
+
+\begin{table}[!htbp]
+\centering
+\caption{Phase timeline (syllabus weeks)}
+\footnotesize
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash\hsize=0.262\hsize}X>{\raggedright\arraybackslash\hsize=1.500\hsize}X>{\raggedright\arraybackslash\hsize=1.237\hsize}X}
+\toprule
+\textbf{Phase} & \textbf{Focus} & \textbf{Delivery} \\
+\midrule
+1 & Team, tools, topic and scope & Week 4 (Project 1st Delivery) \\
+2 & Requirements, quality gates, test plan, risk analysis & Week 7 (Project 2nd Delivery) \\
+3 & Architecture, design, code and code review & Week 9 (Project 3rd Delivery) \\
+4 & Testing, McCabe, deployment & Week 12 (Project 4th Delivery) \\
+5 & Final report and presentation & Week 14 (Presentations and Final Delivery) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Use cases}
+Phase 1 defined eight use cases, two per member (Table 4). Each owner refined their own use cases in Phase 2.
+
+\begin{table*}[!t]
+\centering
+\caption{The eight use cases and their owners}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.325\hsize}X>{\raggedright\arraybackslash\hsize=2.050\hsize}X>{\raggedright\arraybackslash\hsize=0.650\hsize}X>{\raggedright\arraybackslash\hsize=0.975\hsize}X}
+\toprule
+\textbf{UC} & \textbf{Name} & \textbf{Main actor} & \textbf{Owner} \\
+\midrule
+UC1 & Sign-up and login with a university e-mail & Visitor & Ahmet Efe Saygılı \\
+UC2 & Create, edit and delete a listing (with photo) & Seller & Bera Çevik \\
+UC3 & Search and filter listings & Buyer & Bera Çevik \\
+UC4 & Make and answer offers (incl. counter-offers); campus meetup added later & Buyer, Seller & Ahmed Hamza Kerman \\
+UC5 & Mark as sold and mutual rating & Seller, Buyer & Ahmed Hamza Kerman \\
+UC6 & Report a listing or a user & Buyer, Seller & Ahmet Efe Saygılı \\
+UC7 & Review reports (moderation) & Moderator & Hüseyin Can Çaltı \\
+UC8 & Favorites and price-drop notification & Buyer & Hüseyin Can Çaltı \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Phase 2 Deliverables}
+\subsection{Refined requirements}
+In Phase 2 every owner rewrote their use cases with actor, preconditions, main flow, alternative and error flows, and measurable acceptance criteria (docs/\allowbreak{}phase2/\allowbreak{}GEREKSINIMLER.md). All numeric limits live in one file, public/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}config.js, so that the tests and the user interface use the same values. Table 5 gives the key rules of the final version.
+
+\begin{table*}[!t]
+\centering
+\caption{Refined functional requirements (final version)}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.262\hsize}X>{\raggedright\arraybackslash\hsize=0.675\hsize}X>{\raggedright\arraybackslash\hsize=2.062\hsize}X}
+\toprule
+\textbf{UC} & \textbf{Scope (owner)} & \textbf{Key rules and improvements since Phase 1} \\
+\midrule
+UC1 & Sign-up and login (Efe) & Only @istun.edu.tr and its subdomains (look-alike domains are rejected); 6-digit code valid 10 minutes with 5 attempts; PBKDF2-SHA256 with salt; 15-minute lock after 5 failed logins, stored in D1; one error message that does not reveal whether an account exists (B1); redirect only to in-app paths \\
+UC2 & Listings and photos (Bera) & Title 3–80 characters, description 10–1000, price ₺1–₺100,000; photo ≤ 5 MB, JPG/\allowbreak{}PNG/\allowbreak{}WEBP, redrawn as JPEG in the browser so EXIF data is removed; only the owner can edit or delete (403); price drop notifies users who saved the item \\
+UC3 & Search and filter (Bera) & Only active listings; search ignores Turkish characters ("çanta" = "canta"); category, condition, price range (min > max rejected) and sorting \\
+UC4 & Offers and counter-offers (Hamza) & Two-way state machine (pending ↔ countered → accepted /\allowbreak{} rejected /\allowbreak{} withdrawn /\allowbreak{} expired); offer at least 50\% of the price; no offer on own listing (403); accepting closes other open offers; 48-hour expiry computed on the server \\
+UC4-B & Campus meetup (Hamza, added after Phase 1) & Seller enters weekly availability; buyer of an accepted offer picks a 30-minute slot and one of 5 safe campus points; main entrance and overlapping slots are rejected on the server (400) \\
+UC5 & Sold and rating (Hamza) & Only the seller, and only with an accepted offer; planned meetups are completed and favorites are removed; each side rates the other once, 1–5 (primary key offerId + raterId) \\
+UC6 & Reporting (Efe) & Report a listing or a profile (spam, inappropriate content, fraud); note ≤ 500 characters; no reporting of own items and no duplicates; at most 5 reports per day; target owner found on the server \\
+UC7 & Moderation (Hüseyin) & Only moderators (403); remove listing, warn user, ban user or dismiss, applied in one atomic D1 batch (remove listing, delete sessions, close offers, clean favorites and reports) \\
+UC8 & Favorites and notifications (Hüseyin) & Save active listings; price-drop and activity notifications; inactive or sold items leave favorites automatically; users can mark only their own notifications as read \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Non-functional quality requirements}
+\begin{itemize}
+\item \textbf{Security:} the system accepts only @istun.edu.tr accounts and uses PBKDF2-SHA256 password hashing, a session cookie with the HttpOnly, Secure and SameSite=Lax flags, automatic HTML escaping of all output (core/\allowbreak{}dom.js), a Content Security Policy without 'unsafe-inline' (public/\allowbreak{}\_headers), and role and ownership checks on the server.
+\item \textbf{Portability and maintainability:} dependency-free JavaScript modules, Cloudflare Pages Functions and D1 behind a repository layer (core/\allowbreak{}store.js), and a safe fallback to the local demo mode when there is no server.
+\item \textbf{Usability and accessibility:} Turkish interface, layouts from 375 px mobile to desktop, form errors shown next to the field, and aria-label /\allowbreak{} aria-pressed attributes on controls.
+\item \textbf{Testability:} all pure business rules are in public/\allowbreak{}src/\allowbreak{}domain/\allowbreak{} and run with node:test in seconds, without external packages.
+\end{itemize}
+
+\subsection{Measurable quality gates}
+Table 6 lists the gates. They match the test issues (\#4, \#7, \#13, \#18) and the automatic quality tool (npm run quality, \#20), which exits with an error code when a threshold is not met.
+
+\begin{table*}[!t]
+\centering
+\caption{Measurable quality gates}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.800\hsize}X>{\raggedright\arraybackslash\hsize=1.150\hsize}X>{\raggedright\arraybackslash\hsize=1.100\hsize}X>{\raggedright\arraybackslash\hsize=0.950\hsize}X}
+\toprule
+\textbf{Quality gate} & \textbf{Target} & \textbf{Measured with} & \textbf{Enforced at} \\
+\midrule
+Unit and API tests & 100\% pass (0 failures) & npm test (node:test) & GitHub Actions on every PR \\
+Line and branch coverage & ≥ 90\% per module in domain/\allowbreak{} and functions/\allowbreak{} & npm run test:coverage, npm run quality & Tool exits with code 1 below the gate \\
+McCabe complexity & CCN ≤ 10 per function (exceptions simplified or documented) & lizard, npm run quality & docs/\allowbreak{}test/\allowbreak{}OLCUM.md and member test reports \\
+Open critical defects & 0 open critical or security defects & GitHub issues (bug label) & Before release \\
+Code review & One non-author approval and checklist on every PR & PR template & Review ring \\
+Security and CSP & No inline script/\allowbreak{}style; XSS test passes; 401/\allowbreak{}403 checked on server & tests/\allowbreak{}dom.test.js, tests/\allowbreak{}api-*.test.js, public/\allowbreak{}\_headers & PR checklist and CI \\
+Mobile layout & No horizontal overflow at 375 px & Manual black-box tests, Playwright & Member reports, docs/\allowbreak{}test/\allowbreak{}arayuz.md \\
+AI transparency & AI log updated for every AI-assisted PR & PR checklist, AI log files & Every PR and final report \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Test plan}
+\textbf{Scope.} In scope: the pure rules in public/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}, XSS escaping in core/\allowbreak{}dom.js, the Pages Functions in functions/\allowbreak{}api/\allowbreak{} and functions/\allowbreak{}\_lib/\allowbreak{} with their D1 queries, browser flows on desktop and at 375 px, and a smoke test of the live deployment. Out of scope: real e-mail sending (the demo shows the verification code on screen), payment and shipping (not part of the design), and load or stress testing. Table 7 shows the test levels and who owned them.
+
+\begin{table*}[!t]
+\centering
+\caption{Test levels, tools and owners}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.775\hsize}X>{\raggedright\arraybackslash\hsize=1.100\hsize}X>{\raggedright\arraybackslash\hsize=1.400\hsize}X>{\raggedright\arraybackslash\hsize=0.725\hsize}X}
+\toprule
+\textbf{Level} & \textbf{Tool /\allowbreak{} method} & \textbf{Minimum criterion} & \textbf{Owners} \\
+\midrule
+Unit /\allowbreak{} white-box & node:test with coverage & All branches of domain/\allowbreak{} and functions/\allowbreak{}; ≥ 90\% line and branch coverage per module & All members (own UCs) \\
+Integration (server API) & tests/\allowbreak{}helpers/\allowbreak{}d1.js: node:sqlite + real 0001\_init.sql + seed data & Per endpoint: authorization violation (401/\allowbreak{}403), invalid input (400/\allowbreak{}404), normal flow & Efe, Bera, Hamza, Hüseyin \\
+Black-box (manual UI + API) & npm run dev:api, desktop and 375 px & At least 6 scenarios per UC; defects opened as bug issues & Each member, docs/\allowbreak{}test/\allowbreak{}<name>.md \\
+UI and accessibility & Checklist + Playwright smoke tests & 375 /\allowbreak{} 768 px and desktop, keyboard access, 3–5 key flows & Bera \\
+User test & At least one participant from outside the team per member & Real user does UC tasks; five-line observation & Each member \\
+Live smoke test & \url{https://sqsgroup5.pages.dev} after remote D1 migration and seed & End-to-end checks on the live site & Hüseyin \\
+Static complexity & lizard + npm run quality & All functions in domain/\allowbreak{} and functions/\allowbreak{} CCN ≤ 10 & Hüseyin and all members \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Entry criterion:} the server endpoint and client connection of the UC are finished, and the database migration and seed run without errors. \textbf{Exit criterion:} npm test passes completely; each member's test report and the measurement report exist; there are no open critical defects; other defects are recorded as issues; all PRs are reviewed and merged. Four environments were used: automated tests (Node ≥ 22.13 locally and Node 22 on GitHub Actions), the full local stack (npm run dev:api, port 8788), the static local demo (npm run dev, port 5173) and the live site with the remote D1 database.
+
+\subsection{Security-by-design and KVKK risk assessment}
+Because the platform has no payment and no shipping, it never collects national ID numbers, card numbers, IBANs, home addresses, phone numbers or GPS location. This follows the data minimisation principle of the Turkish personal data protection law KVKK (Law No. 6698) [4]. The stored personal data is limited to name, university e-mail and department, authentication data (salt, password hash, failed login counter, session token), the user's own transactions, reports, and listing photos without metadata. Password hashes and other secret fields are never sent to the client (publicUser()), and /\allowbreak{}api/\allowbreak{}state returns offers, meetups and notifications only to the users involved. Table 8 shows the risk matrix, built on the OWASP Top 10 [1], ASVS [2] and NIST SP 800-63B [3].
+
+\begin{table*}[!t]
+\centering
+\caption{Security and privacy risks, mitigations and how they were verified (L = likelihood, I = impact; L/\allowbreak{}M/\allowbreak{}H)}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.281\hsize}X>{\raggedright\arraybackslash\hsize=1.281\hsize}X>{\raggedright\arraybackslash\hsize=0.375\hsize}X>{\raggedright\arraybackslash\hsize=2.062\hsize}X>{\raggedright\arraybackslash\hsize=1.000\hsize}X}
+\toprule
+\textbf{ID} & \textbf{Risk} & \textbf{L /\allowbreak{} I} & \textbf{Mitigation} & \textbf{Verified by} \\
+\midrule
+R1 & Sign-up with a non-İSTÜN or look-alike domain & M /\allowbreak{} H & Exact domain and subdomain check; 6-digit code (10 min, 5 attempts) & auth and api-auth tests \\
+R2 & Password brute force and account enumeration (OWASP A07) & M /\allowbreak{} H & 15-minute lock after 5 failures in D1; same message and constant-time hashing for unknown accounts (B1, \#24) & api-auth tests \\
+R3 & Stored or reflected XSS (OWASP A03) & M /\allowbreak{} H & All HTML built with an auto-escaping template; strict CSP without 'unsafe-inline' & dom tests, PR checklist \\
+R4 & Unauthorized actions /\allowbreak{} IDOR (OWASP A01) & H /\allowbreak{} H & requireUser /\allowbreak{} requireRole and ownership checks on every endpoint; client-sent owner IDs ignored & all 401/\allowbreak{}403 API tests \\
+R5 & Harmful upload or location leak through EXIF & M /\allowbreak{} M & JPG/\allowbreak{}PNG/\allowbreak{}WEBP ≤ 5 MB; redraw in the browser; data URL format check on the server & listing tests \\
+R6 & Open redirect after login (OWASP A01) & L /\allowbreak{} M & safeNextPath accepts only in-app paths & api-auth tests \\
+R7 & Off-campus meetup or deposit fraud & M /\allowbreak{} H & Only 5 crowded campus points, main entrance rejected; deposit warning; reporting and moderation & meetup tests \\
+R8 & Personal data leak (KVKK) & L /\allowbreak{} H & publicUser() hides secret fields; state filtered per user; banned user sessions deleted & infra and moderation tests \\
+R9 & Vulnerable npm dependency (OWASP A06) & L /\allowbreak{} M & Zero runtime dependencies; wrangler only as a dev tool & package.json, npm audit (0) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Phase 3 Deliverables}
+\subsection{Architecture options and decisions}
+Table 9 lists the main design questions, the options the team compared and the decision that was taken. The full notes are in docs/\allowbreak{}ARCHITECTURE.md.
+
+\begin{table*}[!t]
+\centering
+\caption{Architecture options and decisions}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.562\hsize}X>{\raggedright\arraybackslash\hsize=0.900\hsize}X>{\raggedright\arraybackslash\hsize=1.537\hsize}X}
+\toprule
+\textbf{Topic} & \textbf{Options} & \textbf{Decision and reason} \\
+\midrule
+User interface & React/\allowbreak{}Vue with a build · Vanilla JS (ES modules) & \textbf{Vanilla JS.} No build step and no production dependencies; low supply-chain risk; every member can read the code. \\
+Server and deployment & Separate Django server · Cloudflare Pages Functions + D1 & \textbf{Pages Functions + D1.} Automatic deployment on every merge to main, no cost; safe fallback to localStorage demo mode. \\
+Single source of truth & Separate checks in client and server · shared domain/\allowbreak{} & \textbf{Shared public/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}.} Server endpoints import the same pure rules, so the rules cannot drift apart. \\
+Offer handling & Scattered if/\allowbreak{}else · explicit state machine & \textbf{State machine} (domain/\allowbreak{}offers.js). States, roles and the 48-hour rule in one table; tests derived from the table. \\
+Routing & History API · hash router & \textbf{Hash router.} Static hosting needs no server-side routing. \\
+Test infrastructure & Jest/\allowbreak{}Vitest · built-in node:test + node:sqlite & \textbf{node:test + node:sqlite.} No extra dependency; the real schema runs in an in-memory D1 simulation in seconds. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Layered architecture}
+The code is split into four layers (Figure 1). The \textbf{views/\allowbreak{}} layer draws pages and components and only calls services; it holds no business rules. \textbf{services.js} is the single entry point for the interface: it joins the domain rules with storage, creates notifications, and every operation returns the same \{ ok, error \} shape, so error handling is the same everywhere. \textbf{domain/\allowbreak{}} holds the pure business rules (validation, the offer state machine, meetup slots, report and rating rules); it does not touch the DOM or storage, so it can be unit tested directly, and the McCabe measurement focuses on it. \textbf{core/\allowbreak{}store.js} is a repository that reads and writes data. In server mode it calls the /\allowbreak{}api/\allowbreak{}* Pages Functions, which store data in D1; without a server it uses the browser's localStorage. The server functions import the same domain/\allowbreak{} rules.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/architecture.png}
+\caption{Layered architecture. The browser layers (left) call the Cloudflare Pages Functions (right) through the repository; the functions reuse the pure rules in domain/\allowbreak{}, and localStorage is used only when no server is available}
+\end{figure*}
+
+\subsection{Database, API and client integration}
+\textbf{Database.} The schema in migrations/\allowbreak{}0001\_init.sql has 10 tables: users, pending\_registrations, sessions, listings, offers, meetups, ratings, reports, favorites and notifications. JSON columns (availability, images, history) and the reports.target field are converted by toRow /\allowbreak{} fromRow in functions/\allowbreak{}\_lib/\allowbreak{}db.js. Schema changes go into a new migration file; 0001 is never edited.
+
+\textbf{API pattern.} Each area has one file functions/\allowbreak{}api/\allowbreak{}<area>.js with a single POST /\allowbreak{}api/\allowbreak{}<area> endpoint that takes \{ action, ...data \} (auth, listings, offers, meetups, ratings, reports, moderation, favorites, notifications). Every endpoint calls requireUser (401) or requireRole('moderator') (403) and throws an HttpError for invalid input. GET /\allowbreak{}api/\allowbreak{}state returns the state filtered for the logged-in user, including offers whose 48 hours have expired; GET /\allowbreak{}api/\allowbreak{}listings filters listings on the server [7].
+
+\textbf{Client integration.} In services.js every write function first checks store.isServer(). If it is true, the call goes to the server through store.remote(api.call(...)), and on success the client reloads /\allowbreak{}api/\allowbreak{}state so the screen refreshes by itself. If there is no server, the local demo keeps working. The footer text also depends on the mode (renderFooter(store.isServer())), which was the fix for bug \#35.
+
+\subsection{Main user flows}
+Figures 2 and 3 show the main buying flow in the final version (the interface is in Turkish). A buyer opens a listing and makes an offer. The offer must be at least 50\% of the listed price, and the seller can accept, reject or send a counter-offer. Each counter-offer renews the 48-hour period, and accepting one offer closes all other open offers on the listing. After an offer is accepted, the buyer plans the meetup. The buyer picks a 30-minute slot within the next 7 days, starting at least one hour later and inside the seller's weekly availability, at one of five points: the study rooms of A, B and C Block, the café, or A Garden. The main entrance is deliberately not a meeting point.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/01-home.jpg}\\[2pt]
+{\footnotesize (a) Home page}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/04-listing-offer.jpg}\\[2pt]
+{\footnotesize (b) Listing page with a pending offer}
+\end{minipage}
+\caption{(a) Home page: "Buy on campus. Sell on campus." with the note "no payment, no shipping". (b) Listing detail of a buyer with an open offer of ₺1,500 ("Satıcıda": waiting for the seller, 45 hours left), the seller card with the "İSTÜN verified" badge and weekly availability, and the warning to pay only at the campus meetup}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/05-offers.jpg}\\[2pt]
+{\footnotesize (a) "Teklifler" (Offers) tab}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/06-meetup.jpg}\\[2pt]
+{\footnotesize (b) Meetup planning dialog}
+\end{minipage}
+\caption{(a) The buyer's Offers tab: one offer is pending ("Bekliyor") and one is accepted ("Kabul edildi") with a "Plan meetup" button. (b) The "Plan a meetup on campus" dialog: step 1 meeting point (five campus points), step 2 day, step 3 time from the seller's available 30-minute slots}
+\end{figure*}
+
+\subsection{Coding and code reviews}
+Code was written in small branches. Each PR used the template checklist (tests added, no inline script or style, AI log updated) and was reviewed by the next member in the review ring before merge. Code review and testing found the following problems, which led to concrete changes:
+
+\begin{itemize}
+\item \textbf{Lost error messages:} when stored data changed, the page was redrawn and the error message on the login screen disappeared. A code review finding moved the screen state into the view module, so messages now survive a redraw.
+\item \textbf{Account enumeration (B1, \#24):} a wrong password on an existing account showed "Remaining attempts: 4", but an unknown address did not. The fix in PR \#26 uses one fixed message, status 401 and constant-time hashing for both cases.
+\item \textbf{Footer text (\#35):} in server mode the footer still said "Data is stored only in this browser". Bera reported it and the fix (PR \#49) renders the footer after store.init() and chooses the text by mode.
+\item \textbf{Turkish search:} "çanta" did not match "canta". Search now uses toLocaleLowerCase('tr') with Unicode normalisation, fixed by a test.
+\item \textbf{Time and daylight saving:} meetup slots are made in local time; tests use fixed dates, and the start of each day is recalculated so that daylight saving changes do not shift slots.
+\item \textbf{Merge conflicts in the shared AI log:} parallel PRs kept conflicting on the last row of docs/\allowbreak{}AI-KULLANIMI.md. PR \#45 moved new entries to one file per member (docs/\allowbreak{}ai-kullanimi/\allowbreak{}<name>.md), which removed the conflicts.
+\end{itemize}
+
+\section{Phase 4 Deliverables}
+\subsection{White-box testing and coverage}
+The command npm run test:coverage (node --test --experimental-test-coverage, Node v26.15.0) was run on the final main branch on 10 December 2026. Result: \textbf{100 of 100 tests passed} (0 failures, 534 ms), and no module is below the 90\% gate (Table 10). The API tests use tests/\allowbreak{}helpers/\allowbreak{}d1.js, which loads the real schema and the demo data into an in-memory node:sqlite database, so the server code runs against real SQL. The first run of the quality tool had shown gaps (domain/\allowbreak{}auth.js branch coverage 83.33\%, domain/\allowbreak{}meetups.js line coverage 88.29\%); the tool was kept red on purpose until members added tests for the missing branches.
+
+\begin{table*}[!t]
+\centering
+\caption{Final line, branch and function coverage per module (\%)}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=1.645\hsize}X>{\raggedright\arraybackslash\hsize=0.738\hsize}X>{\raggedright\arraybackslash\hsize=0.794\hsize}X>{\raggedright\arraybackslash\hsize=0.794\hsize}X>{\raggedright\arraybackslash\hsize=1.702\hsize}X>{\raggedright\arraybackslash\hsize=0.738\hsize}X>{\raggedright\arraybackslash\hsize=0.794\hsize}X>{\raggedright\arraybackslash\hsize=0.794\hsize}X}
+\toprule
+\textbf{Module} & \textbf{Line} & \textbf{Branch} & \textbf{Func.} & \textbf{Module} & \textbf{Line} & \textbf{Branch} & \textbf{Func.} \\
+\midrule
+domain/\allowbreak{}auth.js & 100.00 & 100.00 & 100.00 & api/\allowbreak{}auth.js & 100.00 & 92.31 & 100.00 \\
+domain/\allowbreak{}config.js & 95.71 & 100.00 & – & api/\allowbreak{}favorites.js & 100.00 & 100.00 & 100.00 \\
+domain/\allowbreak{}listings.js & 100.00 & 96.15 & 100.00 & api/\allowbreak{}listings.js & 100.00 & 91.43 & 100.00 \\
+domain/\allowbreak{}meetups.js & 100.00 & 100.00 & 100.00 & api/\allowbreak{}meetups.js & 100.00 & 93.75 & 100.00 \\
+domain/\allowbreak{}offers.js & 100.00 & 100.00 & 100.00 & api/\allowbreak{}moderation.js & 100.00 & 100.00 & 100.00 \\
+domain/\allowbreak{}trust.js & 100.00 & 100.00 & 100.00 & api/\allowbreak{}notifications.js & 100.00 & 100.00 & 100.00 \\
+\_lib/\allowbreak{}auth.js & 100.00 & 96.43 & 100.00 & api/\allowbreak{}offers.js & 100.00 & 94.74 & 100.00 \\
+\_lib/\allowbreak{}db.js & 100.00 & 92.31 & 100.00 & api/\allowbreak{}ratings.js & 100.00 & 92.86 & 100.00 \\
+api/\allowbreak{}reports.js & 100.00 & 95.83 & 100.00 & api/\allowbreak{}state.js & 100.00 & 100.00 & 100.00 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{McCabe cyclomatic complexity}
+Cyclomatic complexity (CCN) was measured with lizard 1.26.1 [10] on public/\allowbreak{}src/\allowbreak{}domain and functions. In total \textbf{195 functions} were analysed and \textbf{194 of them have CCN ≤ 10}. An early run on the domain layer alone (80 functions) had flagged five functions above 10. Table 11 gives a per-module view from the members' lizard runs, and Table 12 shows the functions that were above the limit before and after refactoring.
+
+\begin{table*}[!t]
+\centering
+\caption{McCabe complexity per module (values from the members' lizard runs)}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=1.250\hsize}X>{\raggedright\arraybackslash\hsize=0.500\hsize}X>{\raggedright\arraybackslash\hsize=0.600\hsize}X>{\raggedright\arraybackslash\hsize=1.650\hsize}X}
+\toprule
+\textbf{Module} & \textbf{Functions} & \textbf{Average CCN} & \textbf{Highest CCN (function)} \\
+\midrule
+domain/\allowbreak{}auth.js (UC1) & 16 & 2.6 & 7 (checkVerificationCode) \\
+domain/\allowbreak{}trust.js (UC5–UC8) & 25 & 2.5 & 9 (validateReport) \\
+domain/\allowbreak{}offers.js (UC4) & 10 & 3.7 & 8 (transitionOffer) \\
+domain/\allowbreak{}meetups.js (meetup) & 17 & 2.8 & 10 (validateMeetupRequest) \\
+domain/\allowbreak{}listings.js (UC2, UC3) & – & – & 10 (matchesFilters); all others ≤ 8 \\
+api/\allowbreak{}offers, meetups, ratings, state & – & – & ≤ 9 \\
+api/\allowbreak{}favorites.js, notifications.js & – & – & 4 (add) \\
+api/\allowbreak{}moderation.js (UC7) & – & – & 11 (decide) \\
+All of domain/\allowbreak{} and functions/\allowbreak{} & 195 & – & 194 functions ≤ 10 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Functions above the limit and what was done}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.812\hsize}X>{\raggedright\arraybackslash\hsize=0.906\hsize}X>{\raggedright\arraybackslash\hsize=0.406\hsize}X>{\raggedright\arraybackslash\hsize=0.375\hsize}X>{\raggedright\arraybackslash\hsize=2.500\hsize}X}
+\toprule
+\textbf{Function} & \textbf{File} & \textbf{Before} & \textbf{After} & \textbf{Action and interpretation} \\
+\midrule
+validateListing & domain/\allowbreak{}listings.js & 17 & \textbf{8} & Split into collectListingErrors (6) and priceError (4) (Bera, PR \#37). \\
+filterListings & domain/\allowbreak{}listings.js & 16 & \textbf{4} & priceRangeError (6), matchesFilters (10) and matchesTerms (2) extracted (Bera). \\
+matchesFilters & domain/\allowbreak{}listings.js & 11 & \textbf{10} & Former anonymous filter callback, named and brought to the limit (Bera). \\
+transitionOffer & domain/\allowbreak{}offers.js & 11 & \textbf{8} & Counter-offer block moved to applyCounter (4) (Hamza, PR \#39). \\
+validateRating & domain/\allowbreak{}trust.js & 11 & \textbf{7} & isValidScore (3) and isCompletedSale (2) extracted (Hamza, PR \#39). \\
+decide & api/\allowbreak{}moderation.js & 11 & \textbf{11} & Only function above the limit; kept on purpose (Hüseyin). See interpretation below. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Interpretation.} The average CCN per module is low (2.5 to 3.7), which means most functions are small and do one thing. The high values came from long validation chains: lizard counts every \&\& , || and ?. as a decision point, so a flat list of checks quickly passes 10 even when it has no nesting. For validateListing and filterListings this was also a design smell, because one function mixed field validation, price rules, filtering and sorting; splitting them gave small helpers that each match one business rule and can be read and tested alone. The behaviour did not change: the same tests passed before and after the split. Functions at exactly 10 (validateMeetupRequest, matchesFilters) are flat early-return chains and were left as they are. decide (CCN 11) applies the side effects of four moderation decisions in one atomic D1 batch; its branches are independent and not nested, and they are 100\% covered by tests. Splitting it would only spread one rule over several places, so the team accepted one point above the limit and documented it.
+
+\subsection{Black-box testing}
+Each member ran black-box scenarios for their own use cases in a real browser against the full local stack (npm run dev:api, desktop and 375 px) and through direct HTTP requests. Every set covered normal flows, invalid input, authorization violations and the mobile layout. Table 13 summarises the results.
+
+\begin{table*}[!t]
+\centering
+\caption{Black-box test results per member}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.900\hsize}X>{\raggedright\arraybackslash\hsize=0.800\hsize}X>{\raggedright\arraybackslash\hsize=0.650\hsize}X>{\raggedright\arraybackslash\hsize=1.650\hsize}X}
+\toprule
+\textbf{Member (UCs)} & \textbf{Scenarios} & \textbf{Result} & \textbf{Findings} \\
+\midrule
+Efe (UC1, UC6) & 22 (12 UC1, 10 UC6) & 21 /\allowbreak{} 22 passed & Security defect B1 (\#24, account enumeration) found and fixed in \#2 \\
+Bera (UC2, UC3) & 16 (9 UC2, 7 UC3) & 16 /\allowbreak{} 16 passed & Footer text defect outside the module reported as \#35, fixed in PR \#49 \\
+Hamza (UC4, meetup, UC5) & 22 & 21 /\allowbreak{} 22 passed & 375 px overflow of the offer box (B2, \#34) found, fixed in PR \#47 \\
+Hüseyin (UC7, UC8) & 32 (18 UC7, 14 UC8) & 31 /\allowbreak{} 32 passed & No defects; K7-08 could not be run because password login was not yet in the branch \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{User interface, mobile and accessibility testing}
+Bera checked every route at 375 px, 768 px and 1280 px, as an anonymous user and with each role. The checklist covered horizontal overflow (scrollWidth equal to clientWidth), keyboard navigation and focus order, visible focus, colour contrast, alt text on images and labels on form fields, following WCAG 2.1 [5]. Four small defects were found and fixed in PR \#46: a 375 px overflow of the seller card on the listing page, the moderator menu overflowing at 768 px (the menu breakpoint was moved to 860 px), low-contrast step numbers (3.62:1, raised to 5.07:1) and an almost invisible focus ring on the search box (about 1.5:1, now the global :focus-visible style). Five Playwright [9] smoke tests (login, Turkish-insensitive search, opening a listing, adding a favorite, making an offer) run with npm run test:ui and \textbf{pass 5 of 5} in 1.9 s.
+
+\subsection{User testing}
+\textbf{Real user test, UC1 and UC6 (Efe).} One participant from outside the team used the live site on an iPhone 15. The participant signed up, logged in and reported a listing, and on their own initiative also created a listing with a photo taken on the phone. All tasks were finished quickly and without help; the participant did not get stuck and had no suggestions.
+
+\textbf{Real user test, UC4, meetup and UC5 (Hamza).} One anonymous volunteer from outside the team used the local server mode (Windows, Opera). The volunteer made an offer, planned a meetup for an accepted offer, and as the seller marked the item as sold and gave a rating. All three tasks were done in about 1–2 minutes without help. The volunteer needed a few seconds to notice the "Teklifler" (Offers) tab and found it unexpected that the seller also rates the buyer. The team noted two improvements: make the Offers tab more visible and add a short note in the rating dialog that explains mutual trust ratings.
+
+\textbf{AI-persona UX simulation, UC7 and UC8 (Hüseyin). This was not a real user test.} No outside participant could be arranged in time, so a clearly labelled cognitive walkthrough with three AI personas was done instead (Gemini 4 Neon, Carbon and Hydrogen through the agy CLI, using Nielsen's heuristics). The personas only read recorded screen texts, so their output was treated as hypotheses. Six of their claims turned out to be false when checked against the real screens and code, and were rejected. Five small UX findings were confirmed (for example, a moderation decision cannot be undone, and moderation buttons are 36 px high on mobile) and remain open. A separate live measurement during this work found the real defect \#42 (overflow of the listing page at 375 px).
+
+No user test was recorded for UC2 and UC3; this is listed as a limitation in Section 6.3.
+
+\subsection{Deployment and live smoke test}
+Every merge to main is deployed automatically by Cloudflare Pages [7]. There is no build step; the published folder is public/\allowbreak{}, and the security headers (CSP, frame-ancestors 'none', nosniff, Permissions-Policy) are in public/\allowbreak{}\_headers. The remote D1 database was prepared with wrangler (schema migration and demo seed). If /\allowbreak{}api/\allowbreak{}state cannot be read from D1, the site stays in local demo mode on purpose. On 10 December 2026 /\allowbreak{}api/\allowbreak{}state on the live site returned ok: true with 10 listings, and the script scripts/\allowbreak{}smoke-live.mjs \textbf{passed 20 of 20 API checks} against the real D1 database with two separate demo sessions and a moderator (shared data between sessions, 401/\allowbreak{}403 checks, Turkish search, offers, reports, moderation, favorites and price-drop notification). Some checks were not run live: the 5-failed-login lock (to avoid locking the shared demo accounts; it is covered by unit tests), meetup planning and sold + rating, and a manual 375 px check on the live site.
+
+\subsection{Defect tracking}
+All defects found in testing were opened as GitHub issues and are closed (Table 14).
+
+\begin{table*}[!t]
+\centering
+\caption{Defects found and fixed}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\hsize=0.625\hsize}X>{\raggedright\arraybackslash\hsize=0.938\hsize}X>{\raggedright\arraybackslash\hsize=1.312\hsize}X>{\raggedright\arraybackslash\hsize=1.688\hsize}X>{\raggedright\arraybackslash\hsize=0.438\hsize}X}
+\toprule
+\textbf{Issue} & \textbf{Found by} & \textbf{Problem} & \textbf{Root cause and fix} & \textbf{Status} \\
+\midrule
+\#24 (B1) & Efe, black-box T1-09 & Existing accounts showed "Remaining attempts: 4", unknown ones did not (account enumeration) & One fixed message, 401 and constant-time hashing in services.js and api/\allowbreak{}auth.js (PR \#26) & Closed \\
+\#34 and \#42 & Hamza, black-box T4-08; UX simulation live measurement & Horizontal overflow of the offer box and seller card on the listing page at 375 px & .detail grid used plain 1fr; changed to minmax(0, 1fr) and .seller got flex-wrap: wrap (PR \#47) & Closed \\
+\#35 & Bera, black-box & Footer said "Data is stored only in this browser" in server mode & renderFooter(store.isServer()) called after store.init(), text by mode (PR \#49) & Closed \\
+PR \#46 (4 CSS) & Bera, UI checklist & 768 px moderator menu overflow, low contrast (3.62:1), invisible search focus (1.5:1) & Breakpoint 860 px, --muted colour (5.07:1), :focus-visible restored & Closed \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Phase 5 Deliverables}
+\subsection{Final version}
+The final version at \url{https://sqsgroup5.pages.dev} covers all eight use cases and the campus meetup on a shared Cloudflare D1 database. A visitor can browse and search listings; an @istun.edu.tr user can sign up with a verification code, post listings with photos, save favorites, make and answer offers, plan a meetup, mark an item as sold, rate the other side and report problems; a moderator works through the report queue (Figure 4). The same code also runs as a local demo without a server. The final quality figures are:
+
+\begin{itemize}
+\item 100 of 100 unit and API tests pass; line and branch coverage is at least 90\% in every measured module.
+\item 194 of 195 functions have CCN ≤ 10; the one exception (decide, CCN 11) is documented.
+\item 92 black-box scenarios over four members (22, 16, 22 and 32); Playwright UI smoke tests 5 of 5; live smoke test 20 of 20.
+\item All defects (\#24, \#34/\allowbreak{}\#42, \#35 and the four CSS findings) are closed; no critical defect is open.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/07-campus-map.jpg}\\[2pt]
+{\footnotesize (a) Campus meeting points}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{C:/Users/Efe/Desktop/sqs/final-teslim/img/08-moderation.jpg}\\[2pt]
+{\footnotesize (b) Moderation queue}
+\end{minipage}
+\caption{(a) Representative map of Sütlüce Campus ("No shipping. Campus instead."): the five meeting points in A, B and C Block, the café and A Garden; the entrance is marked as not a meeting point. (b) The moderator's "Rapor kuyruğu" (report queue) with an open fraud report and the actions remove listing, warn user, ban user and dismiss}
+\end{figure*}
+
+\subsection{Quality issues and lessons learned}
+The main lessons of the team, stated as findings from the project data:
+
+\begin{itemize}
+\item \textbf{Coverage alone is not enough.} Even with 100\% branch coverage in the affected modules, the account-enumeration bug (\#24), the mobile overflow (\#34, \#42) and the wrong footer text (\#35) were caught only by black-box tests in a real browser. White-box and black-box testing found different kinds of defects.
+\item \textbf{Fix the root cause once.} \#34 and \#42 were reported by two different members, but both came from the same CSS grid rule. One change (minmax(0, 1fr)) fixed both for good, instead of two local patches.
+\item \textbf{Shared rules make quality easier.} Because the browser and the server import the same pure domain functions, the rules stayed consistent, and testing and McCabe work had to be done only in one place.
+\item \textbf{A red quality gate is useful.} The quality tool showed real gaps early (coverage below 90\% in two modules, five functions above CCN 10) and was not hidden or relaxed; the gaps were closed by tests and refactoring.
+\item \textbf{Process problems are quality problems too.} Merge conflicts in the shared AI log were solved by changing the file structure (PR \#45), and the one push to main without a PR was recorded openly.
+\item \textbf{AI output needs checking.} In the UX simulation, six persona claims were false when compared with the real screens and code; only verified findings were reported.
+\end{itemize}
+
+\subsection{Known limitations}
+\begin{itemize}
+\item No real e-mail is sent; in the demo the verification code is shown on screen.
+\item User testing is thin: one real participant for UC1/\allowbreak{}UC6 and one for UC4/\allowbreak{}meetup/\allowbreak{}UC5, no recorded user test for UC2/\allowbreak{}UC3, and only an AI-persona simulation for UC7/\allowbreak{}UC8. Wider user tests and the optional campus photo gallery (\#15) are left as future work.
+\item The five confirmed UX findings of the simulation are open (for example, moderation decisions cannot be undone and have no reason field).
+\item Some live checks were not run on the deployed site (login lock, meetup, sold + rating, manual 375 px check); they are covered by local and unit tests. No load or stress testing was done.
+\item The campus map is representative and not to scale.
+\end{itemize}
+
+\subsection{AI Use}
+AI tools were used throughout the project for coding, test generation, static analysis and document drafts: Claude Code (Claude Opus and Sonnet models), Google Antigravity (Gemini), the agy CLI with Gemini 4 models, and the OpenAI Codex CLI for the demo product images. Every use is logged with date, tool, purpose, output and the human check in docs/\allowbreak{}AI-KULLANIMI.md and in the per-member files under docs/\allowbreak{}ai-kullanimi/\allowbreak{}. Architecture decisions, acceptance criteria, real command and browser checks and PR approvals were done by the team members. The full DIR (Discover – Interact – Review) declaration [11], including the scores, is submitted as a separate document: "Kampus\_Pazari\_AI\_Use\_Declaration (DIR)".
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{r1} OWASP Foundation. OWASP Top 10:2021 – Web Application Security Risks. \url{https://owasp.org/Top10/}
+\bibitem{r2} OWASP Foundation. Application Security Verification Standard (ASVS) v4.0. \url{https://owasp.org/www-project-application-security-verification-standard/}
+\bibitem{r3} NIST. SP 800-63B – Digital Identity Guidelines. \url{https://pages.nist.gov/800-63-3/sp800-63b.html}
+\bibitem{r4} Republic of Türkiye. Law No. 6698 on the Protection of Personal Data (KVKK). \url{https://www.mevzuat.gov.tr/}
+\bibitem{r5} W3C. Web Content Accessibility Guidelines (WCAG) 2.1. \url{https://www.w3.org/TR/WCAG21/}
+\bibitem{r6} OpenStreetMap contributors (reference for the first campus map draft). \url{https://www.openstreetmap.org/copyright}
+\bibitem{r7} Cloudflare. Pages Functions and D1 documentation. \url{https://developers.cloudflare.com/pages/}
+\bibitem{r8} Node.js. Test runner (node:test) and node:sqlite. \url{https://nodejs.org/api/test.html}
+\bibitem{r9} Playwright test framework. \url{https://playwright.dev/}
+\bibitem{r10} Lizard cyclomatic complexity analyzer, v1.26.1. \url{https://github.com/terryyin/lizard}
+\bibitem{r11} Bağrıyanık, S. (in preparation). DIR: A General Framework for Assessing Human Stewardship in AI-Enabled Production with an Exploratory Evaluation in Higher Education [Unpublished manuscript]. İstanbul Health and Technology University (İSTÜN).
+\bibitem{r12} Anthropic. Claude Code (Claude Opus and Sonnet models). AI coding assistant used in this project.
+\bibitem{r13} Google. Antigravity and agy CLI (Gemini, Gemini 4 Neon, Carbon, Hydrogen). AI assistant used in this project.
+\bibitem{r14} OpenAI. Codex CLI (image generation for demo product photos). AI tool used in this project.
+\end{thebibliography}
+\appendix
+\section*{Appendices}
+\subsection*{Appendix A: Repository, live demo and demo accounts}
+\textbf{Repository (public):} \url{https://github.com/EfeHasNoLuck/sqsgroup5}
+
+\textbf{Live demo (Cloudflare Pages + D1):} \url{https://sqsgroup5.pages.dev}
+
+The demo accounts below use the password demo1234. They can also be opened with one click on the login screen.
+
+\begin{table}[!htbp]
+\centering
+\caption{Demo accounts}
+\footnotesize
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash\hsize=1.380\hsize}X>{\raggedright\arraybackslash\hsize=0.540\hsize}X>{\raggedright\arraybackslash\hsize=1.080\hsize}X}
+\toprule
+\textbf{Account} & \textbf{Role} & \textbf{Prepared state} \\
+\midrule
+ayse.yilmaz@istun.edu.tr & Buyer & Has an accepted offer and can plan a meetup \\
+deniz.aydin@istun.edu.tr & Seller & Has a pending offer \\
+moderator@istun.edu.tr & Moderator & Has an open report in the queue \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Appendix B: How to run and how to test}
+Requirements: Node.js 22.13 or newer; Python with lizard for the quality report. Clone the repository and run the commands below in the project folder (Table 16).
+
+\begin{table}[!htbp]
+\centering
+\caption{Commands to run and test the project}
+\footnotesize
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash\hsize=0.900\hsize}X>{\raggedright\arraybackslash\hsize=1.100\hsize}X}
+\toprule
+\textbf{Command} & \textbf{What it does} \\
+\midrule
+npm run dev & Static local demo at \url{http://localhost:5173} (localStorage mode, no installation needed) \\
+npm install \&\& npm run db:migrate \&\& npm run db:seed & First-time setup of the local D1 database with schema and demo data \\
+npm run dev:api & Full local stack with Pages Functions and D1 at \url{http://localhost:8788} \\
+npm test & Runs the 100 unit and API tests (node:test) \\
+npm run test:coverage & Line and branch coverage report \\
+npm run test:ui & Five Playwright UI smoke tests \\
+pip install lizard \&\& npm run quality & Coverage + McCabe report written to docs/\allowbreak{}test/\allowbreak{}OLCUM.md; fails if a gate is missed \\
+node scripts/\allowbreak{}smoke-live.mjs & API smoke test against the live site (20 checks) \\
+npx wrangler d1 migrations apply DB --remote; npm run db:seed -- --remote & Prepare the live D1 database (account owner only; the seed resets live data) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Appendix C: Supporting documents in the repository}
+docs/\allowbreak{}ARCHITECTURE.md (architecture and Phase 3 decisions); docs/\allowbreak{}SUNUCU.md (server guide); docs/\allowbreak{}phase2/\allowbreak{} (requirements, quality gates and test plan, risk analysis); docs/\allowbreak{}test/\allowbreak{} (member test reports efe, bera, hamza, huseyin; arayuz UI tests; deploy smoke test; OLCUM measurement; ux-simulasyon); docs/\allowbreak{}rapor/\allowbreak{} (Turkish final report and member summaries); docs/\allowbreak{}dir/\allowbreak{} (member DIR files); docs/\allowbreak{}AI-KULLANIMI.md and docs/\allowbreak{}ai-kullanimi/\allowbreak{} (AI use logs); README.md (run and test instructions).
+
+
+\end{document}
