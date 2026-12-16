@@ -567,8 +567,8 @@ a.list-item:hover .list-item__main > span:first-child { text-decoration: underli
 .editor__side { position: sticky; top: calc(var(--nav-h) + 20px); }
 .campus-svg.is-editable [data-drag] { cursor: grab; outline: none; }
 .campus-svg.is-editable [data-drag]:active { cursor: grabbing; }
-.campus-svg.is-editable .map-shape:hover path { stroke: #8e8e93; }
-.campus-svg.is-editable .map-shape.is-selected path { stroke: #ff9f0a; stroke-width: 2.4; }
+.campus-svg.is-editable .map-shape:hover path.map-shape__top { stroke: #8e8e93; }
+.campus-svg.is-editable .map-shape.is-selected path.map-shape__top { stroke: #ff9f0a; stroke-width: 2.4; }
 .campus-svg.is-editable .map-pin.is-selected circle:not(.pin-pulse),
 .campus-svg.is-editable .map-gate.is-selected rect { stroke: #ff9f0a; stroke-width: 3; }
 @media (max-width: 860px) { .editor { grid-template-columns: 1fr; } .editor__side { position: static; } }
