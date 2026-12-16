@@ -8,6 +8,8 @@ Hocaya gidenlerin hepsi + sadece bizim için olan yönergeler.
 | `Kampus_Pazari_Final_Report.pdf` | Rapor (hocaya giden ile aynı) |
 | `Kampus_Pazari_AI_Use_Declaration_DIR.pdf` / `.docx` | DIR beyanı; docx imza ve düzenleme için |
 | `Sunum_Konusma_Metni_Ornek.pdf` | Her slayt için resimli, öğrenci İngilizcesiyle örnek konuşma metni |
+| `Kampus_Pazari_Demo.mp4` | Yedek demo videosu (2:24, sessiz; seslendirme eklenecek) |
+| `Video_Seslendirme.pdf` | Videonun seslendirme metni: kim, hangi saniye, ne söyleyecek |
 | `Konusma_Notlari.md` | Her slaytın konuşmacı notu ve kim anlatacak |
 | `Demo_Senaryosu.md` | 5 dk demo akışı, hesaplar, yedek video |
 | `YAPILACAKLAR.md` | Teslime kadar kalan işler |
