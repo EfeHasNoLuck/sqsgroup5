@@ -12,4 +12,6 @@
 **Live app:** https://sqsgroup5.pages.dev
 **Source code:** https://github.com/EfeHasNoLuck/sqsgroup5
 
+> **Note for our instructor:** The live app is published and working, but on some networks the link may occasionally fail to open. If it does not open for you, could you please let us know? The demo video in this package also shows the full flow.
+
 Demo accounts (password `demo1234`): `ayse.yilmaz@istun.edu.tr` (buyer), `deniz.aydin@istun.edu.tr` (seller), `moderator@istun.edu.tr` (moderator).
