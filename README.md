@@ -6,6 +6,8 @@ ve kampüs içindeki güvenli bir buluşma noktasını seçer; alışveriş yüz
 
 > SWE401 Yazılım Kalite Standartları · Grup 5 · Phase 3 demosu
 > Canlı demo: https://sqsgroup5.pages.dev
+>
+> Hocamıza not: Site yayında, ancak bazı ağlarda bağlantı ara sıra açılmayabiliyor. Açılmazsa bize haber verebilir misiniz?
 
 ## Ekip
 
